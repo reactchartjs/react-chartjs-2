@@ -1,21 +1,23 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import 'chart.js/auto';
-import { PolarArea } from '../src';
-import { data } from '../sandboxes/polarArea/default/App';
+import { PolarArea } from '../src/index.js';
+import { data } from '../sandboxes/polarArea/default/App.js';
 
-export default {
+const meta = {
   title: 'Components/PolarArea',
   component: PolarArea,
-  parameters: {
-    layout: 'centered',
-  },
   args: {
     width: 500,
     height: 400,
   },
-};
+} satisfies Meta<typeof PolarArea>;
 
-export const Default = args => <PolarArea {...args} />;
+export default meta;
 
-Default.args = {
-  data,
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    data,
+  },
 };

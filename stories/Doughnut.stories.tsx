@@ -1,40 +1,43 @@
 import { useState, useEffect } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import 'chart.js/auto';
-import { Doughnut } from '../src';
-import { data } from '../sandboxes/doughnut/default/App';
+import { Doughnut } from '../src/index.js';
+import { data } from '../sandboxes/doughnut/default/App.js';
 
-export default {
+const meta = {
   title: 'Components/Doughnut',
   component: Doughnut,
-  parameters: {
-    layout: 'centered',
-  },
   args: {
     width: 500,
     height: 400,
   },
+} satisfies Meta<typeof Doughnut>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    data,
+  },
 };
 
-export const Default = args => <Doughnut {...args} />;
+export const Rotation: Story = {
+  args: {
+    data,
+  },
+  render: function Render(args) {
+    const [rotation, setRotation] = useState(0);
 
-Default.args = {
-  data,
-};
+    useEffect(() => {
+      const interval = setInterval(() => {
+        setRotation(rotation => rotation + 90);
+      }, 3000);
 
-export const Rotation = args => {
-  const [rotation, setRotation] = useState(0);
+      return () => clearInterval(interval);
+    }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRotation(rotation => rotation + 90);
-    }, 3000);
-
-    return () => clearInterval(interval);
-  });
-
-  return <Doughnut {...args} options={{ rotation }} />;
-};
-
-Rotation.args = {
-  data,
+    return <Doughnut {...args} options={{ rotation }} />;
+  },
 };

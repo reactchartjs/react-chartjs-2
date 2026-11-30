@@ -1,22 +1,24 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import 'chart.js/auto';
-import { Scatter } from '../src';
-import { data, options } from '../sandboxes/scatter/default/App';
+import { Scatter } from '../src/index.js';
+import { data, options } from '../sandboxes/scatter/default/App.js';
 
-export default {
+const meta = {
   title: 'Components/Scatter',
   component: Scatter,
-  parameters: {
-    layout: 'centered',
-  },
   args: {
     width: 500,
     height: 400,
   },
-};
+} satisfies Meta<typeof Scatter>;
 
-export const Default = args => <Scatter {...args} />;
+export default meta;
 
-Default.args = {
-  data,
-  options,
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    data,
+    options,
+  },
 };

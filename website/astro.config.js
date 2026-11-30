@@ -2,7 +2,10 @@ import { defineConfig } from 'astro/config'
 import { unified } from '@astrojs/markdown-remark'
 import starlight from '@astrojs/starlight'
 import llmsTxt from 'starlight-llms-txt'
-import { rehypeTrailingSlash } from './rehype.js'
+import {
+  rehypeExternalLinks,
+  rehypeTrailingSlash
+} from './rehype.js'
 
 const isProduction = process.env.NODE_ENV === 'production'
 const chartTags = [
@@ -23,8 +26,29 @@ export default defineConfig({
   trailingSlash: 'always',
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeTrailingSlash]
+      // Docusaurus kept straight quotes and dots, and error messages are quoted as they are
+      smartypants: false,
+      rehypePlugins: [rehypeTrailingSlash, rehypeExternalLinks]
     })
+  },
+  vite: {
+    plugins: [
+      {
+        name: 'sandbox-index',
+        // Unlike GitHub Pages, the dev server does not answer a directory of `public` with its index.html
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            const [path, query] = (req.url ?? '').split('?')
+
+            if (path.startsWith('/sandboxes/') && path.endsWith('/')) {
+              req.url = `${path}index.html${query === undefined ? '' : `?${query}`}`
+            }
+
+            next()
+          })
+        }
+      }
+    ]
   },
   // Pages of the Docusaurus website that have no counterpart
   redirects: {
@@ -68,13 +92,19 @@ export default defineConfig({
           label: 'GitHub',
           icon: 'github',
           href: 'https://github.com/reactchartjs/react-chartjs-2'
+        },
+        {
+          label: 'Questions in GitHub Discussions',
+          icon: 'comment-alt',
+          href: 'https://github.com/reactchartjs/react-chartjs-2/discussions/categories/q-a'
         }
       ],
       editLink: {
         baseUrl: 'https://github.com/reactchartjs/react-chartjs-2/edit/master/website/'
       },
       components: {
-        Sidebar: './src/components/Sidebar.astro'
+        PageSidebar: './src/components/PageSidebar.astro',
+        Footer: './src/components/Footer.astro'
       },
       plugins: [
         llmsTxt({

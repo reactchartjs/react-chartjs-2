@@ -46,6 +46,7 @@ if (!doc) {
 function formatType(type: string) {
   return type
     .replace(/ \| undefined$/, '')
+    .replace(/ChartJSOrUndefined<([^>]+)>/, 'Chart<$1>')
     .replace(/^_DeepPartialObject<CoreChartOptions<([^>]+)>[\s\S]*$/, 'ChartOptions<$1>')
 }
 
@@ -78,7 +79,7 @@ const props = Object.values(doc.props).map(({
           {prop.see && (
             <>
               {' '}
-              <a href={prop.see}>See more</a>
+              <a href={prop.see} target='_blank' rel='noopener noreferrer'>See more</a>
             </>
           )}
         </p>

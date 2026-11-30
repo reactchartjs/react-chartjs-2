@@ -1,6 +1,7 @@
 ---
 title: "Examples"
 description: "List of react-chartjs-2 usage examples."
+prev: false
 ---
 
 Every example is a small React app: see it running, read its code, or open it in StackBlitz to edit it.

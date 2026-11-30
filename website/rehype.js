@@ -1,3 +1,22 @@
+const SITE = 'https://react-chartjs-2.js.org'
+
+/**
+ * Calls the callback for every link of the tree, including the links inside JSX of MDX files.
+ * @param {import('hast').Parent} node - The node to walk.
+ * @param {(link: import('hast').Element) => void} callback - What to do with a link.
+ */
+function visitLinks(node, callback) {
+  for (const child of node.children ?? []) {
+    if (child.type === 'element' && child.tagName === 'a') {
+      callback(child)
+    }
+
+    if ('children' in child) {
+      visitLinks(child, callback)
+    }
+  }
+}
+
 /**
  * Appends the trailing slash to internal links of pages, so they lead straight to the page
  * instead of a redirect: `/docs/migration-to-v4#tree-shaking` becomes `/docs/migration-to-v4/#tree-shaking`.
@@ -19,25 +38,27 @@ function addTrailingSlash(href) {
   return `${pathname}/${rest}`
 }
 
-/**
- * @param {import('hast').Parent} node - The node to walk.
- */
-function visitLinks(node) {
-  for (const child of node.children ?? []) {
-    if (child.type === 'element') {
-      if (child.tagName === 'a') {
-        const href = addTrailingSlash(child.properties?.href)
+export function rehypeTrailingSlash() {
+  return tree => visitLinks(tree, (link) => {
+    const href = addTrailingSlash(link.properties?.href)
 
-        if (href) {
-          child.properties.href = href
-        }
-      }
-
-      visitLinks(child)
+    if (href) {
+      link.properties.href = href
     }
-  }
+  })
 }
 
-export function rehypeTrailingSlash() {
-  return visitLinks
+/**
+ * Opens links to other sites in a new tab, as the Docusaurus website did.
+ * @returns {(tree: import('hast').Root) => void} The transformer of the page.
+ */
+export function rehypeExternalLinks() {
+  return tree => visitLinks(tree, (link) => {
+    const { href } = link.properties ?? {}
+
+    if (typeof href === 'string' && /^https?:\/\//.test(href) && !href.startsWith(SITE)) {
+      link.properties.target = '_blank'
+      link.properties.rel = ['noopener', 'noreferrer']
+    }
+  })
 }

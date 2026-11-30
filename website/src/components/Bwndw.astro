@@ -1,0 +1,47 @@
+---
+interface Props {
+  /** The id of the block, unique on the page. */
+  id: string
+  /** Whether the block is for wide screens, which show the right sidebar, or for the others. */
+  wide: boolean
+  class?: string
+}
+
+const { id, wide, class: className } = Astro.props
+---
+
+<div class:list={['rc2-bwndw', className]} data-wide={wide ? '' : undefined}>
+  <div
+    id={id}
+    class='flat horizontal'
+    data-ea-publisher='react-chartjs-2jsorg'
+    data-ea-type='image'
+  ></div>
+</div>
+<script is:inline>
+// A block that does not fit the screen goes before the script that fills the blocks loads
+(() => {
+  const block = document.currentScript.previousElementSibling
+
+  if (matchMedia('(min-width: 72rem)').matches !== block.hasAttribute('data-wide')) {
+    block.remove()
+  }
+})()
+</script>
+
+<script>
+// The blocks follow the color theme of the website
+function syncTheme() {
+  const dark = document.documentElement.dataset['theme'] === 'dark'
+
+  document.querySelectorAll('.rc2-bwndw > [data-ea-publisher]').forEach((block) => {
+    block.classList.toggle('dark', dark)
+  })
+}
+
+syncTheme()
+new MutationObserver(syncTheme).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['data-theme']
+})
+</script>

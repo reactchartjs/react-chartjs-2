@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/PageSidebar.astro'
+import Bwndw from './Bwndw.astro'
+
+const [title, ...headings] = Astro.locals.starlightRoute.toc?.items ?? []
+// A table of contents with the page title alone has nothing to navigate
+const hasContents = !(title?.children.length === 0 && headings.length === 0)
+---
+
+{hasContents ? <Default /> : <div class='rc2-no-toc' hidden></div>}
+<Bwndw id='bwndw' wide={true} class='rc2-bwndw-aside sl-hidden lg:sl-block' />

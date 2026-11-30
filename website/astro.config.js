@@ -183,6 +183,7 @@ export default defineConfig({
             'faq/maintain-aspect-ratio',
             'faq/chartjs-instance',
             'faq/canvas-context',
+            'faq/plugins',
             'faq/why-two',
             'faq/fill-property',
             'faq/registered-element',

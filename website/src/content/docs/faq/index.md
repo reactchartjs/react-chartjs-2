@@ -9,6 +9,7 @@ Answers to the questions that come up most often.
 - [Why doesn't the chart maintain its width/height?](/faq/maintain-aspect-ratio/)
 - [How to access the Chart.js instance?](/faq/chartjs-instance/)
 - [How to access the canvas context?](/faq/canvas-context/)
+- [Why doesn't the chart use new plugins?](/faq/plugins/)
 - [Why does react-chartjs-2 have "2" in its name?](/faq/why-two/)
 - [Why is a background fill not working?](/faq/fill-property/)
 - [How to fix "... is not a registered element" error?](/faq/registered-element/)

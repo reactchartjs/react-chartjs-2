@@ -57,24 +57,46 @@ const embed = `${stackblitz}?embed=1&file=App.tsx&view=both&corp=1`
 <script>
 /**
  * The StackBlitz editor needs a cross-origin isolated page, which GitHub Pages cannot serve.
- * The service worker adds the headers, but only to pages opened with `?stackblitz`:
- * reading an example does not reload the page or change how it loads.
+ * The service worker adds the headers, but only to pages opened with `?stackblitz` and to the
+ * previews they embed: reading an example does not reload the page or change how it loads.
  */
 const EDITOR_PARAM = 'stackblitz'
+const SERVICE_WORKER = '/coi-serviceworker.js'
+const SERVICE_WORKER_TIMEOUT = 5000
+// Safari has no credentialless COEP, so its pages cannot be isolated: StackBlitz opens in a new tab there
+const canIsolate = 'serviceWorker' in navigator && 'credentialless' in HTMLIFrameElement.prototype
+
+/**
+ * Registers the service worker and waits until it can serve the next navigation.
+ * @returns Whether the service worker is active.
+ */
+async function activateServiceWorker() {
+  try {
+    await navigator.serviceWorker.register(SERVICE_WORKER)
+
+    return await Promise.race([
+      navigator.serviceWorker.ready.then(() => true),
+      new Promise<boolean>((resolve) => {
+        setTimeout(resolve, SERVICE_WORKER_TIMEOUT, false)
+      })
+    ])
+  } catch {
+    // Registration fails where the site data of the page is blocked
+    return false
+  }
+}
 
 class Example extends HTMLElement {
   connectedCallback() {
-    const editorRequested = new URLSearchParams(location.search).has(EDITOR_PARAM)
-
     this.querySelector('[data-open-editor]')?.addEventListener('click', () => {
       void this.openEditor()
     })
 
-    if ('serviceWorker' in navigator) {
-      void navigator.serviceWorker.register('/coi-serviceworker.js')
+    if (canIsolate) {
+      void activateServiceWorker()
     }
 
-    if (editorRequested && crossOriginIsolated) {
+    if (new URLSearchParams(location.search).has(EDITOR_PARAM) && crossOriginIsolated) {
       this.querySelectorAll<HTMLElement>('[role="tab"]')[1]?.click()
       this.loadEditor()
       this.scrollIntoView()
@@ -87,13 +109,15 @@ class Example extends HTMLElement {
       return
     }
 
-    // The headers did not apply, as in browsers without credentialless COEP: StackBlitz itself works anyway
-    if (!('serviceWorker' in navigator) || new URLSearchParams(location.search).has(EDITOR_PARAM)) {
-      window.open(this.dataset.stackblitz, '_blank', 'noopener')
+    // A page that is still not isolated after the reload will not be: open StackBlitz itself
+    if (
+      !canIsolate
+      || new URLSearchParams(location.search).has(EDITOR_PARAM)
+      || !await activateServiceWorker()
+    ) {
+      window.open(this.dataset['stackblitz'], '_blank', 'noopener')
       return
     }
-
-    await navigator.serviceWorker.ready
 
     const url = new URL(location.href)
 
@@ -104,7 +128,7 @@ class Example extends HTMLElement {
   loadEditor() {
     const editor = this.querySelector('[data-editor]')
     const iframe = document.createElement('iframe')
-    const url = new URL(this.dataset.embed!)
+    const url = new URL(this.dataset['embed']!)
 
     url.searchParams.set('theme', document.documentElement.dataset['theme'] === 'light' ? 'light' : 'dark')
     iframe.className = 'rc2-example-frame'

@@ -1,8 +1,10 @@
 packages:
+  - website
   - sandboxes/*/*
 strictPeerDependencies: false
 allowBuilds:
   esbuild: true
+  sharp: true
   simple-git-hooks: true
 overrides:
   # The sandboxes run on the sources of the package; StackBlitz installs them with the package from npm

@@ -1,0 +1,27 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro'
+---
+
+<Default><slot /></Default>
+<div class='rc2-ad'>
+  <div
+    id='rc2-ad'
+    class='flat horizontal'
+    data-ea-publisher='react-chartjs-2jsorg'
+    data-ea-type='image'
+  ></div>
+</div>
+<script is:inline async src='https://media.ethicalads.io/media/client/ethicalads.min.js'></script>
+
+<script>
+// The ad follows the color theme of the website
+function syncTheme() {
+  document.getElementById('rc2-ad')?.classList.toggle('dark', document.documentElement.dataset['theme'] === 'dark')
+}
+
+syncTheme()
+new MutationObserver(syncTheme).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['data-theme']
+})
+</script>

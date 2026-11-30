@@ -1,0 +1,96 @@
+---
+import { resolve } from 'node:path'
+import {
+  type ComponentDoc,
+  withCustomConfig
+} from 'react-docgen-typescript'
+
+interface Props {
+  component: string
+}
+
+// The build runs in the website folder: the sources of the package are one level up
+const root = resolve(process.cwd(), '..')
+let docs: ComponentDoc[] | undefined
+
+/**
+ * Props of the components, read from the sources of the package once per build.
+ * @returns Docs of every exported component.
+ */
+function getDocs() {
+  docs ??= withCustomConfig(resolve(root, 'tsconfig.json'), {
+    savePropValueAsString: true,
+    // Standard <canvas> props are mentioned once on the page instead of being listed
+    propFilter: prop => !prop.parent || !prop.parent.fileName.includes('node_modules')
+  }).parse([
+    resolve(root, 'src/chart.tsx'),
+    resolve(root, 'src/typedCharts.tsx')
+  ])
+
+  return docs
+}
+
+const { component } = Astro.props
+const doc = getDocs().find(({ displayName }) => displayName === component)
+
+if (!doc) {
+  throw new Error(`No props found for the ${component} component`)
+}
+
+/**
+ * The type as the docs show it: an optional prop takes `undefined` anyway,
+ * and Chart.js options are named as in Chart.js instead of being expanded.
+ * @param type - The type as TypeScript prints it.
+ * @returns The readable type.
+ */
+function formatType(type: string) {
+  return type
+    .replace(/ \| undefined$/, '')
+    .replace(/^_DeepPartialObject<CoreChartOptions<([^>]+)>[\s\S]*$/, 'ChartOptions<$1>')
+}
+
+const props = Object.values(doc.props).map(({
+  name,
+  type,
+  defaultValue,
+  required,
+  description
+}) => ({
+  name,
+  type: formatType(type.name),
+  defaultValue: defaultValue?.value as string | undefined,
+  required,
+  description: description.replace(/\n@[\s\S]*/, ''),
+  see: /@see (\S+)/.exec(description)?.[1]
+}))
+---
+
+<dl class='rc2-props'>
+  {props.map(prop => (
+    <div class='rc2-prop'>
+      <dt>
+        <code>{prop.name}</code>
+        {prop.required && <span class='rc2-prop-required'>required</span>}
+      </dt>
+      <dd>
+        <p>
+          {prop.description}
+          {prop.see && (
+            <>
+              {' '}
+              <a href={prop.see}>See more</a>
+            </>
+          )}
+        </p>
+        <p class='rc2-prop-type'>
+          Type: <code>{prop.type}</code>
+          {prop.defaultValue && (
+            <>
+              {' · '}Default: <code>{prop.defaultValue}</code>
+            </>
+          )}
+        </p>
+      </dd>
+    </div>
+  ))}
+</dl>

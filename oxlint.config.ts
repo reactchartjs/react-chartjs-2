@@ -12,7 +12,8 @@ export default defineConfig({
     '**/package/',
     '**/coverage/',
     '**/storybook-static/',
-    'website/'
+    '**/.astro/',
+    'website/public/sandboxes/'
   ],
   options: {
     typeAware: true,

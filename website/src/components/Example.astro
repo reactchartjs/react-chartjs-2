@@ -1,0 +1,143 @@
+---
+import {
+  Code,
+  Tabs,
+  TabItem
+} from '@astrojs/starlight/components'
+
+interface Props {
+  /** Path of the sandbox in the `sandboxes` folder, such as `line/default`. */
+  sandbox: string
+}
+
+const sources = import.meta.glob<string>('../../../sandboxes/*/*/App.tsx', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+})
+const { sandbox } = Astro.props
+const code = sources[`../../../sandboxes/${sandbox}/App.tsx`]
+
+if (!code) {
+  throw new Error(`No sandbox found at sandboxes/${sandbox}`)
+}
+
+const preview = `/sandboxes/${sandbox}/`
+const github = `https://github.com/reactchartjs/react-chartjs-2/tree/master/sandboxes/${sandbox}`
+const stackblitz = `https://stackblitz.com/github/reactchartjs/react-chartjs-2/tree/master/sandboxes/${sandbox}`
+// `corp=1` lets the editor load into a cross-origin isolated page
+const embed = `${stackblitz}?embed=1&file=App.tsx&view=both&corp=1`
+---
+
+<rc2-example data-embed={embed} data-stackblitz={stackblitz}>
+  <Tabs>
+    <TabItem label='Preview'>
+      <iframe
+        class='rc2-example-frame rc2-example-preview'
+        src={preview}
+        loading='lazy'
+        title={`Preview of the ${sandbox} example`}
+      ></iframe>
+    </TabItem>
+    <TabItem label='StackBlitz'>
+      <div class='rc2-example-frame rc2-example-editor' data-editor>
+        <p>Edit the example and see the result right away: StackBlitz runs it in your browser.</p>
+        <button type='button' data-open-editor>Load the editor</button>
+      </div>
+    </TabItem>
+  </Tabs>
+  <p class='rc2-example-links'>
+    <a href={preview} target='_blank' rel='noopener'>Open in new tab</a>
+    <a href={github} target='_blank' rel='noopener noreferrer'>View on GitHub</a>
+    <a href={stackblitz} target='_blank' rel='noopener noreferrer'>Open in StackBlitz</a>
+  </p>
+  <Code code={code} lang='tsx' title='App.tsx' />
+</rc2-example>
+
+<script>
+/**
+ * The StackBlitz editor needs a cross-origin isolated page, which GitHub Pages cannot serve.
+ * The service worker adds the headers, but only to pages opened with `?stackblitz` and to the
+ * previews they embed: reading an example does not reload the page or change how it loads.
+ */
+const EDITOR_PARAM = 'stackblitz'
+const SERVICE_WORKER = '/coi-serviceworker.js'
+const SERVICE_WORKER_TIMEOUT = 5000
+// Safari has no credentialless COEP, so its pages cannot be isolated: StackBlitz opens in a new tab there
+const canIsolate = 'serviceWorker' in navigator && 'credentialless' in HTMLIFrameElement.prototype
+
+/**
+ * Registers the service worker and waits until it can serve the next navigation.
+ * @returns Whether the service worker is active.
+ */
+async function activateServiceWorker() {
+  try {
+    await navigator.serviceWorker.register(SERVICE_WORKER)
+
+    return await Promise.race([
+      navigator.serviceWorker.ready.then(() => true),
+      new Promise<boolean>((resolve) => {
+        setTimeout(resolve, SERVICE_WORKER_TIMEOUT, false)
+      })
+    ])
+  } catch {
+    // Registration fails where the site data of the page is blocked
+    return false
+  }
+}
+
+class Example extends HTMLElement {
+  connectedCallback() {
+    this.querySelector('[data-open-editor]')?.addEventListener('click', () => {
+      void this.openEditor()
+    })
+
+    if (canIsolate) {
+      void activateServiceWorker()
+    }
+
+    if (new URLSearchParams(location.search).has(EDITOR_PARAM) && crossOriginIsolated) {
+      this.querySelectorAll<HTMLElement>('[role="tab"]')[1]?.click()
+      this.loadEditor()
+      this.scrollIntoView()
+    }
+  }
+
+  async openEditor() {
+    if (crossOriginIsolated) {
+      this.loadEditor()
+      return
+    }
+
+    // A page that is still not isolated after the reload will not be: open StackBlitz itself
+    if (
+      !canIsolate
+      || new URLSearchParams(location.search).has(EDITOR_PARAM)
+      || !await activateServiceWorker()
+    ) {
+      window.open(this.dataset['stackblitz'], '_blank', 'noopener')
+      return
+    }
+
+    const url = new URL(location.href)
+
+    url.searchParams.set(EDITOR_PARAM, '')
+    location.assign(url)
+  }
+
+  loadEditor() {
+    const editor = this.querySelector('[data-editor]')
+    const iframe = document.createElement('iframe')
+    const url = new URL(this.dataset['embed']!)
+
+    url.searchParams.set('theme', document.documentElement.dataset['theme'] === 'light' ? 'light' : 'dark')
+    iframe.className = 'rc2-example-frame'
+    iframe.src = url.href
+    iframe.title = 'Example in the StackBlitz editor'
+    iframe.allow = 'cross-origin-isolated'
+    editor?.replaceWith(iframe)
+  }
+}
+
+customElements.define('rc2-example', Example)
+</script>

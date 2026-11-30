@@ -1,0 +1,16 @@
+---
+title: "FAQ"
+description: "Frequently asked questions about react-chartjs-2."
+---
+
+Answers to the questions that come up most often.
+
+- [Why doesn't the chart maintain its width/height?](/faq/maintain-aspect-ratio/)
+- [How to access the Chart.js instance?](/faq/chartjs-instance/)
+- [How to access the canvas context?](/faq/canvas-context/)
+- [Why this library has "2" in its name?](/faq/why-two/)
+- [Why is a background fill not working?](/faq/fill-property/)
+- [How to fix "... is not a registered element" error?](/faq/registered-element/)
+- [How to fix "... is not a registered scale" error?](/faq/registered-scale/)
+- [How to use react-chartjs-2 with TypeScript?](/faq/typescript/)
+- [How to fix "Cannot find module 'react-chartjs-2'" error?](/faq/esm-only/)

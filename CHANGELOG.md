@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [6.0.0](https://github.com/reactchartjs/react-chartjs-2/compare/v5.3.1...v6.0.0) (2026-11-30)
+
+### ⚠ BREAKING CHANGES
+
+* react-chartjs-2 is ESM only. Bundlers and Node.js 20.19+ or 22.12+ load it as before; older Node.js needs ESM code, and Jest needs to transform the package or run with ES modules support. See https://react-chartjs-2.js.org/docs/migration-to-v6/
+
+### Bug Fixes
+
+* support React 16 and 17 under strict ES module resolution ([#1378](https://github.com/reactchartjs/react-chartjs-2/issues/1378)) ([094fa63](https://github.com/reactchartjs/react-chartjs-2/commit/094fa638927f353c2019f53c7ee2a0bda93e57df))
+
+### Build System
+
+* drop the CommonJS build ([#1366](https://github.com/reactchartjs/react-chartjs-2/issues/1366)) ([0a1b705](https://github.com/reactchartjs/react-chartjs-2/commit/0a1b705394093d2af4a10d39ca193e1d5dfa984e))
+
 ## [5.3.1](https://github.com/reactchartjs/react-chartjs-2/compare/v5.3.0...v5.3.1) (2025-10-27)
 
 ### Bug Fixes

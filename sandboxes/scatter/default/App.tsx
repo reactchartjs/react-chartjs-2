@@ -7,7 +7,7 @@ import {
   Legend
 } from 'chart.js'
 import { Scatter } from 'react-chartjs-2'
-import faker from 'faker'
+import { faker } from '@faker-js/faker'
 
 ChartJS.register(LinearScale, PointElement, LineElement, Tooltip, Legend)
 
@@ -26,11 +26,11 @@ export const data = {
       data: Array.from({
         length: 100
       }, () => ({
-        x: faker.datatype.number({
+        x: faker.number.int({
           min: -100,
           max: 100
         }),
-        y: faker.datatype.number({
+        y: faker.number.int({
           min: -100,
           max: 100
         })

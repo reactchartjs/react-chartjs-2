@@ -13,8 +13,13 @@ export default defineConfig({
         index: './src/index.ts'
       }
     },
-    rollupOptions: {
-      external: id => /^(react|chart\.js)(\/|$)/.test(id)
+    rolldownOptions: {
+      external: id => /^(react|chart\.js)(\/|$)/.test(id),
+      output: {
+        topLevelVar: false,
+        // rolldown adds the directive only when the sources have it, and CommonJS of the package always ran strict
+        strict: true
+      }
     },
     sourcemap: true,
     minify: false,

@@ -10,7 +10,7 @@ import {
   Legend
 } from 'chart.js'
 import { Line } from 'react-chartjs-2'
-import faker from 'faker'
+import { faker } from '@faker-js/faker'
 
 ChartJS.register(
   CategoryScale,
@@ -44,7 +44,7 @@ export const data = {
     {
       fill: true,
       label: 'Dataset 2',
-      data: labels.map(() => faker.datatype.number({
+      data: labels.map(() => faker.number.int({
         min: 0,
         max: 1000
       })),

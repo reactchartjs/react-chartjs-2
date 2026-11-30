@@ -5,18 +5,16 @@
     "build": "vite build"
   },
   "dependencies": {
-    "chart.js": "^4.0.0",
-    "faker": "5.5.3",
-    "react": "^19.0.0",
-    "react-chartjs-2": "^5.0.0",
-    "react-dom": "^19.0.0"
+    "@faker-js/faker": "^10.6.0",
+    "chart.js": "^4.6.2",
+    "react": "^19.3.1",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/faker": "5.5.9",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^5.0.0",
-    "typescript": "5.9.3",
-    "vite": "^7.0.0"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0"
   }
 }

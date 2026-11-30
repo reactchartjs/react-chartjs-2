@@ -6,7 +6,7 @@ import {
   Legend
 } from 'chart.js'
 import { Bubble } from 'react-chartjs-2'
-import faker from 'faker'
+import { faker } from '@faker-js/faker'
 
 ChartJS.register(LinearScale, PointElement, Tooltip, Legend)
 
@@ -25,15 +25,15 @@ export const data = {
       data: Array.from({
         length: 50
       }, () => ({
-        x: faker.datatype.number({
+        x: faker.number.int({
           min: -100,
           max: 100
         }),
-        y: faker.datatype.number({
+        y: faker.number.int({
           min: -100,
           max: 100
         }),
-        r: faker.datatype.number({
+        r: faker.number.int({
           min: 5,
           max: 20
         })
@@ -45,15 +45,15 @@ export const data = {
       data: Array.from({
         length: 50
       }, () => ({
-        x: faker.datatype.number({
+        x: faker.number.int({
           min: -100,
           max: 100
         }),
-        y: faker.datatype.number({
+        y: faker.number.int({
           min: -100,
           max: 100
         }),
-        r: faker.datatype.number({
+        r: faker.number.int({
           min: 5,
           max: 20
         })

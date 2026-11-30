@@ -1,4 +1,4 @@
-import faker from 'faker'
+import { faker } from '@faker-js/faker'
 
 export const months = [
   'January',
@@ -19,7 +19,7 @@ export const colorBlue05 = 'rgba(53, 162, 235, 0.5)'
 export function numbers(count = months.length) {
   return Array.from({
     length: count
-  }, () => faker.datatype.number({
+  }, () => faker.number.int({
     min: -100,
     max: 100
   }))

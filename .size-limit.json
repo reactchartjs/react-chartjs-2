@@ -3,19 +3,19 @@
     "name": "All publics",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "900 B"
+    "limit": "1 kB"
   },
   {
     "name": "Chart",
     "path": "dist/index.js",
     "import": "{ Chart }",
-    "limit": "550 B"
+    "limit": "600 B"
   },
   {
     "name": "Line",
     "path": "dist/index.js",
     "import": "{ Line }",
-    "limit": "600 B"
+    "limit": "650 B"
   },
   {
     "name": "Event helper",

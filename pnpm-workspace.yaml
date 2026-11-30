@@ -2,7 +2,6 @@ packages:
   - sandboxes/*/*
 strictPeerDependencies: false
 allowBuilds:
-  '@swc/core': true
   esbuild: true
   simple-git-hooks: true
 overrides:

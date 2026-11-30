@@ -3,7 +3,7 @@ import type {
   StoryObj
 } from '@storybook/react-vite'
 import { useState } from 'react'
-import faker from 'faker'
+import { faker } from '@faker-js/faker'
 import 'chart.js/auto'
 import { Pie } from '../src/index.js'
 import { data } from '../sandboxes/pie/default/App.js'
@@ -29,11 +29,11 @@ export const Default: Story = {
 
 function randomDataset() {
   return {
-    value: faker.datatype.number({
+    value: faker.number.int({
       min: -100,
       max: 100
     }),
-    color: faker.internet.color()
+    color: faker.color.rgb()
   }
 }
 

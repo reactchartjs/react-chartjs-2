@@ -2,9 +2,10 @@ import { vi, beforeEach, afterEach, describe, it, expect } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import 'chart.js/auto';
 import { Chart as ChartJS } from 'chart.js';
-import { Chart } from '../src/index.js';
+import type { Plugin } from 'chart.js';
+import { Chart } from './chart.js';
 
-describe('<Chart />', () => {
+describe('Chart', () => {
   const data = {
     labels: ['red', 'blue'],
     datasets: [{ label: 'colors', data: [1, 2] }],
@@ -272,7 +273,7 @@ describe('<Chart />', () => {
     expect(chart).toBe(null);
   });
 
-  it('should add className ', () => {
+  it('should add className', () => {
     render(
       <Chart
         data={data}
@@ -429,5 +430,41 @@ describe('<Chart />', () => {
 
     expect(update).toHaveBeenCalledTimes(1);
     expect(update).toBeCalledWith('active');
+  });
+
+  it('should accept plugins of its chart type', () => {
+    const element = (
+      <Chart type='radar' data={data} plugins={[] as Plugin<'radar'>[]} />
+    );
+
+    expect(element.props.plugins).toEqual([]);
+  });
+
+  it('should accept plugins typed for another chart type', () => {
+    const element = (
+      <Chart type='scatter' data={data} plugins={[] as Plugin<'bar'>[]} />
+    );
+
+    expect(element.props.plugins).toEqual([]);
+  });
+
+  it('should accept datasets of different chart types', () => {
+    const multiTypeData = {
+      datasets: [
+        {
+          type: 'line' as const,
+          label: 'Dataset 1',
+          data: [],
+        },
+        {
+          type: 'bar' as const,
+          label: 'Dataset 2',
+          data: [],
+        },
+      ],
+    };
+    const element = <Chart type='bar' data={multiTypeData} />;
+
+    expect(element.props.data).toBe(multiTypeData);
   });
 });

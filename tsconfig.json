@@ -10,6 +10,8 @@
   },
   "include": [
     "src",
+    "stories",
+    ".storybook/**/*.ts",
     "*.js",
     "*.ts"
   ],

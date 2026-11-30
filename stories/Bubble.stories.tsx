@@ -1,22 +1,24 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import 'chart.js/auto';
-import { Bubble } from '../src';
-import { data, options } from '../sandboxes/bubble/default/App';
+import { Bubble } from '../src/index.js';
+import { data, options } from '../sandboxes/bubble/default/App.js';
 
-export default {
+const meta = {
   title: 'Components/Bubble',
   component: Bubble,
-  parameters: {
-    layout: 'centered',
-  },
   args: {
     width: 500,
     height: 400,
   },
-};
+} satisfies Meta<typeof Bubble>;
 
-export const Default = args => <Bubble {...args} />;
+export default meta;
 
-Default.args = {
-  data,
-  options,
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    data,
+    options,
+  },
 };

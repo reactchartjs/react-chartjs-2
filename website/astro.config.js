@@ -31,6 +31,25 @@ export default defineConfig({
       rehypePlugins: [rehypeTrailingSlash, rehypeExternalLinks]
     })
   },
+  vite: {
+    plugins: [
+      {
+        name: 'sandbox-index',
+        // Unlike GitHub Pages, the dev server does not answer a directory of `public` with its index.html
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            const [path, query] = (req.url ?? '').split('?')
+
+            if (path.startsWith('/sandboxes/') && path.endsWith('/')) {
+              req.url = `${path}index.html${query === undefined ? '' : `?${query}`}`
+            }
+
+            next()
+          })
+        }
+      }
+    ]
+  },
   // Pages of the Docusaurus website that have no counterpart
   redirects: {
     '/search': '/',

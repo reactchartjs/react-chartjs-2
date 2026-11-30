@@ -412,9 +412,6 @@ importers:
 
   sandboxes/doughnut/default:
     dependencies:
-      '@faker-js/faker':
-        specifier: ^10.6.0
-        version: 10.6.0
       chart.js:
         specifier: ^4.6.2
         version: 4.6.2
@@ -536,9 +533,6 @@ importers:
 
   sandboxes/pie/default:
     dependencies:
-      '@faker-js/faker':
-        specifier: ^10.6.0
-        version: 10.6.0
       chart.js:
         specifier: ^4.6.2
         version: 4.6.2
@@ -567,9 +561,6 @@ importers:
 
   sandboxes/polarArea/default:
     dependencies:
-      '@faker-js/faker':
-        specifier: ^10.6.0
-        version: 10.6.0
       chart.js:
         specifier: ^4.6.2
         version: 4.6.2
@@ -598,9 +589,6 @@ importers:
 
   sandboxes/radar/default:
     dependencies:
-      '@faker-js/faker':
-        specifier: ^10.6.0
-        version: 10.6.0
       chart.js:
         specifier: ^4.6.2
         version: 4.6.2

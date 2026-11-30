@@ -27,7 +27,7 @@ function createTypedChart<T extends ChartType>(
 ) {
   ChartJS.register(registerables)
 
-  return forwardRef<ChartJSOrUndefined<T>, Omit<ChartProps<T>, 'type'>>(
+  return /* @__PURE__ */ forwardRef<ChartJSOrUndefined<T>, Omit<ChartProps<T>, 'type'>>(
     (props, ref) => (
       <Chart
         {...props}

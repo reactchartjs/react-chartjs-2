@@ -17,6 +17,7 @@
   "scripts": {
     "clear": "del ./.astro ./dist ./public/sandboxes",
     "sandboxes": "node ./scripts/sandboxes.js",
+    "postinstall": "astro sync",
     "dev": "astro dev",
     "build": "run sandboxes [ astro check ] [ astro build ]",
     "preview": "astro preview",

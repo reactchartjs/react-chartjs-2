@@ -16,5 +16,11 @@
     "path": "dist/index.js",
     "import": "{ Line }",
     "limit": "600 B"
+  },
+  {
+    "name": "Event helper",
+    "path": "dist/index.js",
+    "import": "{ getElementAtEvent }",
+    "limit": "100 B"
   }
 ]

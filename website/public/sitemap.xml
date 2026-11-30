@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The address of the sitemap of the Docusaurus website, which Search Console knows: it leads to the generated one -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://react-chartjs-2.js.org/sitemap-0.xml</loc>
+  </sitemap>
+</sitemapindex>

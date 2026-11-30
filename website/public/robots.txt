@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://react-chartjs-2.js.org/sitemap-index.xml

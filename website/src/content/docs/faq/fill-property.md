@@ -1,5 +1,6 @@
 ---
 title: "Why is a background fill not working?"
+description: "Fix a background fill that does not show in a react-chartjs-2 chart: register the Filler plugin of Chart.js."
 ---
 
 As you can see in [migration to v4 guide](/docs/migration-to-v4#tree-shaking):

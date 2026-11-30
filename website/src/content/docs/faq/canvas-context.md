@@ -1,5 +1,6 @@
 ---
 title: "How to access the canvas context?"
+description: "Get the canvas node of a react-chartjs-2 chart and its 2D context through a ref to the Chart.js instance."
 ---
 
 The canvas node and hence context can be accessed by placing a ref to the element as:

@@ -1,9 +1,9 @@
 import type {
-  CanvasHTMLAttributes,
-  MutableRefObject,
-  ReactNode,
   JSX,
-} from 'react';
+  CanvasHTMLAttributes,
+  RefObject,
+  ReactNode
+} from 'react'
 import type {
   Chart,
   ChartType,
@@ -11,62 +11,62 @@ import type {
   ChartOptions,
   DefaultDataPoint,
   Plugin,
-  UpdateMode,
-} from 'chart.js';
+  UpdateMode
+} from 'chart.js'
 
 export type ForwardedRef<T> =
   | ((instance: T | null) => void)
-  | MutableRefObject<T | null>
-  | null;
+  | RefObject<T | null>
+  | null
 
 export interface ChartProps<
   TType extends ChartType = ChartType,
   TData = DefaultDataPoint<TType>,
-  TLabel = unknown,
+  TLabel = unknown
 > extends CanvasHTMLAttributes<HTMLCanvasElement> {
   /**
    * Chart.js chart type
    */
-  type: TType;
+  type: TType
   /**
    * The data object that is passed into the Chart.js chart
    * @see https://www.chartjs.org/docs/latest/getting-started/
    */
-  data: ChartData<TType, TData, TLabel>;
+  data: ChartData<TType, TData, TLabel>
   /**
    * The options object that is passed into the Chart.js chart
    * @see https://www.chartjs.org/docs/latest/general/options.html
    * @default {}
    */
-  options?: ChartOptions<TType>;
+  options?: ChartOptions<TType>
   /**
    * The plugins array that is passed into the Chart.js chart
    * @see https://www.chartjs.org/docs/latest/developers/plugins.html
    * @default []
    */
-  plugins?: Plugin<TType>[];
+  plugins?: Plugin<TType>[]
   /**
    * Teardown and redraw chart on every update
    * @default false
    */
-  redraw?: boolean;
+  redraw?: boolean
   /**
    * Key name to identificate dataset
    * @default 'label'
    */
-  datasetIdKey?: string;
+  datasetIdKey?: string
   /**
    * A fallback for when the canvas cannot be rendered. Can be used for accessible chart descriptions
    * @see https://www.chartjs.org/docs/latest/general/accessibility.html
    * @default null
    * @todo Replace with `children` prop.
    */
-  fallbackContent?: ReactNode;
+  fallbackContent?: ReactNode
   /**
    * A mode string to indicate transition configuration should be used.
    * @see https://www.chartjs.org/docs/latest/developers/api.html#update-mode
    */
-  updateMode?: UpdateMode;
+  updateMode?: UpdateMode
 }
 
 /**
@@ -75,24 +75,24 @@ export interface ChartProps<
 export type ChartJSOrUndefined<
   TType extends ChartType = ChartType,
   TData = DefaultDataPoint<TType>,
-  TLabel = unknown,
-> = Chart<TType, TData, TLabel> | undefined;
+  TLabel = unknown
+> = Chart<TType, TData, TLabel> | undefined
 
 export type BaseChartComponent = <
   TType extends ChartType = ChartType,
   TData = DefaultDataPoint<TType>,
-  TLabel = unknown,
+  TLabel = unknown
 >(
   props: ChartProps<TType, TData, TLabel> & {
-    ref?: ForwardedRef<ChartJSOrUndefined<TType, TData, TLabel>>;
+    ref?: ForwardedRef<ChartJSOrUndefined<TType, TData, TLabel>>
   }
-) => JSX.Element;
+) => JSX.Element
 
 export type TypedChartComponent<TDefaultType extends ChartType> = <
   TData = DefaultDataPoint<TDefaultType>,
-  TLabel = unknown,
+  TLabel = unknown
 >(
   props: Omit<ChartProps<TDefaultType, TData, TLabel>, 'type'> & {
-    ref?: ForwardedRef<ChartJSOrUndefined<TDefaultType, TData, TLabel>>;
+    ref?: ForwardedRef<ChartJSOrUndefined<TDefaultType, TData, TLabel>>
   }
-) => JSX.Element;
+) => JSX.Element

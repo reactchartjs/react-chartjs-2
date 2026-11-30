@@ -60,6 +60,7 @@ import { Doughnut } from 'react-chartjs-2';
 
 ## Docs
 
+- [Migration to v6](https://react-chartjs-2.js.org/docs/migration-to-v6/)
 - [Migration to v4](https://react-chartjs-2.js.org/docs/migration-to-v4/)
 - [Working with datasets](https://react-chartjs-2.js.org/docs/working-with-datasets/)
 - [Working with events](https://react-chartjs-2.js.org/docs/working-with-events/)

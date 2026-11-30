@@ -90,6 +90,7 @@ export default defineConfig({
               label: 'Quickstart',
               link: '/'
             },
+            'docs/migration-to-v6',
             'docs/migration-to-v5',
             'docs/migration-to-v4',
             'docs/working-with-datasets',

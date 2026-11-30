@@ -1,6 +1,7 @@
 ---
 title: "FAQ"
 description: "Frequently asked questions about react-chartjs-2."
+prev: false
 ---
 
 Answers to the questions that come up most often.

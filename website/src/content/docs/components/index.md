@@ -1,6 +1,7 @@
 ---
 title: "Components"
 description: "List of react-chartjs-2 components."
+prev: false
 ---
 
 Every component renders a `<canvas>` and creates a Chart.js chart on it. Typed components set the chart type for you; `Chart` takes it as the `type` prop.

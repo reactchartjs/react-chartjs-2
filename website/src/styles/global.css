@@ -51,6 +51,11 @@
   --sl-mobile-toc-height: 0rem;
 }
 
+/* Long titles, such as the questions of the FAQ, fit the previous and next links */
+.pagination-links .link-title {
+  font-size: var(--sl-text-lg);
+}
+
 /* The logo sits beside the intro of the home page */
 .sl-markdown-content .rc2-logo {
   float: right;

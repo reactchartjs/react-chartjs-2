@@ -2,7 +2,10 @@ import type {
   ChartType,
   ChartComponentLike
 } from 'chart.js'
-import { forwardRef } from 'react'
+import {
+  createElement,
+  forwardRef
+} from 'react'
 import {
   Chart as ChartJS,
   LineController,
@@ -28,13 +31,11 @@ function createTypedChart<T extends ChartType>(
   ChartJS.register(registerables)
 
   return /* @__PURE__ */ forwardRef<ChartJSOrUndefined<T>, Omit<ChartProps<T>, 'type'>>(
-    (props, ref) => (
-      <Chart
-        {...props}
-        ref={ref}
-        type={type}
-      />
-    )
+    (props, ref) => createElement(Chart<T>, {
+      ...props,
+      ref,
+      type
+    })
   ) as TypedChartComponent<T>
 }
 

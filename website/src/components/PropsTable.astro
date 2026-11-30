@@ -23,8 +23,8 @@ function getDocs() {
     // Standard <canvas> props are mentioned once on the page instead of being listed
     propFilter: prop => !prop.parent || !prop.parent.fileName.includes('node_modules')
   }).parse([
-    resolve(root, 'src/chart.tsx'),
-    resolve(root, 'src/typedCharts.tsx')
+    resolve(root, 'src/chart.ts'),
+    resolve(root, 'src/typedCharts.ts')
   ])
 
   return docs

@@ -440,6 +440,14 @@ describe('Chart', () => {
     expect(element.props.plugins).toEqual([]);
   });
 
+  it('should accept plugins typed for another chart type', () => {
+    const element = (
+      <Chart type='scatter' data={data} plugins={[] as Plugin<'bar'>[]} />
+    );
+
+    expect(element.props.plugins).toEqual([]);
+  });
+
   it('should accept datasets of different chart types', () => {
     const multiTypeData = {
       datasets: [

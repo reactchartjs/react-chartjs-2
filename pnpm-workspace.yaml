@@ -1,5 +1,5 @@
 strictPeerDependencies: false
-onlyBuiltDependencies:
-  - '@swc/core'
-  - esbuild
-  - simple-git-hooks
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  simple-git-hooks: true

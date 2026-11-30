@@ -24,8 +24,8 @@ Supports Chart.js v4 and v3.
 [coverage]: https://img.shields.io/codecov/c/github/reactchartjs/react-chartjs-2.svg
 [coverage-url]: https://app.codecov.io/gh/reactchartjs/react-chartjs-2
 
-[size]: https://img.shields.io/bundlephobia/minzip/react-chartjs-2
-[size-url]: https://bundlephobia.com/package/react-chartjs-2
+[size]: https://img.shields.io/bundlejs/size/react-chartjs-2?externals=chart.js,react
+[size-url]: https://bundlejs.com/?q=react-chartjs-2&config=%7B%22esbuild%22%3A%7B%22external%22%3A%5B%22chart.js%22%2C%22react%22%5D%7D%7D
 
 <br />
 <a href="#quickstart">Quickstart</a>

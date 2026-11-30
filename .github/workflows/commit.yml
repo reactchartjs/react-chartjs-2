@@ -1,14 +1,28 @@
 name: Commit
 on:
   push:
+# The token of a run only reads: code that a commit runs cannot push or start a release with it
+permissions:
+  contents: read
 jobs:
   commitlint:
     runs-on: ubuntu-latest
     name: commitlint
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .tool-versions
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install
       - name: Run commitlint
-        uses: wagoid/commitlint-github-action@v6
+        run: pnpm commitlint --from=HEAD~1

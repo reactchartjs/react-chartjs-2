@@ -3,95 +3,98 @@ on:
   pull_request:
     branches:
       - master
+# The token of a run only reads: code that a pull request runs cannot push or start a release with it
+permissions:
+  contents: read
 jobs:
   size:
     runs-on: ubuntu-latest
     name: size-limit
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 10
+          version: 12
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
-          cache: 'pnpm'
-      - name: Check size
-        uses: andresz1/size-limit-action@master
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-  typings:
-    runs-on: ubuntu-latest
-    name: typings
-    steps:
-      - name: Checkout the repository
-        uses: actions/checkout@v5
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - name: Install Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 22
+          node-version-file: .tool-versions
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install
-      - name: Prebuild
+      - name: Build package
         run: pnpm build
-      - name: Check typings
-        if: success()
-        run: pnpm test:typings
-  storybook:
-    runs-on: ubuntu-latest
-    name: storybook
-    steps:
-      - name: Checkout the repository
-        uses: actions/checkout@v5
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - name: Install Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 22
-          cache: 'pnpm'
-      - name: Install dependencies
-        run: pnpm install
-      - name: Check storybook
-        run: pnpm build:storybook
+      - name: Check size
+        run: pnpm test:size
   editorconfig:
     runs-on: ubuntu-latest
     name: editorconfig
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install editorconfig-checker
+        uses: editorconfig-checker/action-editorconfig-checker@51f63319f592f97930c73d9c46184d20bd206393 # v3.0.0
       - name: Check editorconfig
-        uses: editorconfig-checker/action-editorconfig-checker@main
+        run: editorconfig-checker
+  package-json:
+    runs-on: ubuntu-latest
+    name: package.json
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .tool-versions
+          cache: 'pnpm'
+      # The sandboxes and the website are private apps, not published packages
+      - name: Check package.json files
+        run: pnpm --package=@trigen/lint-package-json dlx lint-package-json --ignore sandboxes --ignore website
+  storybook:
+    runs-on: ubuntu-latest
+    name: storybook
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .tool-versions
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install
+      - name: Build storybook
+        run: pnpm build:storybook
   website:
     runs-on: ubuntu-latest
     name: website
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 10
+          version: 12
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version-file: .tool-versions
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install
       - name: Install website dependencies
         run: pnpm install
         working-directory: ./website
-      - name: Check website
+      - name: Build website
         run: pnpm build
         working-directory: ./website

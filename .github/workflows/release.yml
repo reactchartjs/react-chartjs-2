@@ -1,5 +1,22 @@
 name: Release
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Force specific version
+        type: string
+      as:
+        description: Release type
+        type: choice
+        options:
+          - ''
+          - major
+          - minor
+          - patch
+          - prerelease
+      prerelease:
+        description: Pre-release identifier (e.g. alpha, beta)
+        type: string
   issue_comment:
     types: [created, deleted]
   push:
@@ -9,15 +26,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     name: Context check
+    permissions:
+      contents: read
     outputs:
       continue: ${{ steps.check.outputs.continue }}
       workflow: ${{ steps.check.outputs.workflow }}
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Context check
         id: check
-        uses: trigensoftware/simple-release-action@latest
+        uses: trigensoftware/simple-release-action@d6c798a10c91ad1e1c2376b4867c2ddfd94d9978 # v3.0.0
         with:
           workflow: check
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -26,36 +45,47 @@ jobs:
     name: Pull request
     needs: check
     if: needs.check.outputs.workflow == 'pull-request'
+    # The release branch is pushed and the release pull request is created or updated
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Create or update pull request
-        uses: trigensoftware/simple-release-action@latest
+        uses: trigensoftware/simple-release-action@d6c798a10c91ad1e1c2376b4867c2ddfd94d9978 # v3.0.0
         with:
           workflow: pull-request
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          bump-version: ${{ inputs.version }}
+          bump-as: ${{ inputs.as }}
+          bump-prerelease: ${{ inputs.prerelease }}
   release:
     runs-on: ubuntu-latest
     name: Release
     needs: check
     if: needs.check.outputs.workflow == 'release'
+    # The tag and the GitHub release are created; id-token lets npm trusted publishing replace the token once it is set up
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 10
+          version: 12
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version-file: .tool-versions
           cache: 'pnpm'
           registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies
         run: pnpm install
       - name: Release
-        uses: trigensoftware/simple-release-action@latest
+        uses: trigensoftware/simple-release-action@d6c798a10c91ad1e1c2376b4867c2ddfd94d9978 # v3.0.0
         with:
           workflow: release
           github-token: ${{ secrets.GITHUB_TOKEN }}

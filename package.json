@@ -2,10 +2,11 @@
   "name": "react-chartjs-2",
   "type": "module",
   "version": "5.3.1",
-  "description": "React components for Chart.js",
+  "description": "React components for Chart.js.",
   "author": "Jeremy Ayerst",
-  "homepage": "https://github.com/reactchartjs/react-chartjs-2",
   "license": "MIT",
+  "homepage": "https://react-chartjs-2.js.org",
+  "funding": "https://ko-fi.com/dangreen",
   "repository": {
     "type": "git",
     "url": "https://github.com/reactchartjs/react-chartjs-2.git"
@@ -63,7 +64,7 @@
     "@commitlint/config-conventional": "^17.0.0",
     "@commitlint/cz-commitlint": "^17.0.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
-    "@size-limit/preset-big-lib": "^11.1.6",
+    "@size-limit/preset-small-lib": "^11.2.0",
     "@storybook/addon-actions": "^8.4.7",
     "@storybook/addon-controls": "^8.4.7",
     "@storybook/addon-docs": "^8.4.7",

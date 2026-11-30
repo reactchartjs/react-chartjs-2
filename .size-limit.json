@@ -1,13 +1,20 @@
 [
   {
+    "name": "All publics",
     "path": "dist/index.js",
-    "limit": "1.4 KB",
-    "webpack": false,
-    "running": false
+    "import": "*",
+    "limit": "900 B"
   },
   {
+    "name": "Chart",
     "path": "dist/index.js",
-    "limit": "590 B",
-    "import": "{ Chart }"
+    "import": "{ Chart }",
+    "limit": "550 B"
+  },
+  {
+    "name": "Line",
+    "path": "dist/index.js",
+    "import": "{ Line }",
+    "limit": "600 B"
   }
 ]

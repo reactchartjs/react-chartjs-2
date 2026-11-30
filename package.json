@@ -2,10 +2,10 @@
   "name": "react-chartjs-2",
   "type": "module",
   "version": "5.3.1",
-  "description": "React components for Chart.js",
+  "description": "React components for Chart.js.",
   "author": "Jeremy Ayerst",
-  "homepage": "https://github.com/reactchartjs/react-chartjs-2",
   "license": "MIT",
+  "homepage": "https://react-chartjs-2.js.org",
   "repository": {
     "type": "git",
     "url": "https://github.com/reactchartjs/react-chartjs-2.git"

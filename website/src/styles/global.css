@@ -81,6 +81,11 @@
   display: block;
 }
 
+/* A block, so the example gets the gap above it like other content */
+rc2-example {
+  display: block;
+}
+
 .rc2-example-frame {
   width: 100%;
   height: 500px;

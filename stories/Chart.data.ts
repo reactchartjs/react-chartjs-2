@@ -1,5 +1,5 @@
 import faker from 'faker';
-import { colorRed } from './data';
+import { colorRed } from './data.js';
 
 export const dynamicOptions = {
   scales: {
@@ -13,7 +13,7 @@ export const getDynamicData = () => ({
   labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
   datasets: [
     {
-      type: 'bar',
+      type: 'bar' as const,
       label: 'Scale',
       data: Array.from({ length: 6 }, () =>
         faker.datatype.number({ min: -10, max: 10 })
@@ -86,26 +86,26 @@ export const sameData2 = {
 
 export const decimationOptions = {
   // Turn off animations and data parsing for performance
-  animation: false,
-  parsing: false,
+  animation: false as const,
+  parsing: false as const,
 
   interaction: {
-    mode: 'nearest',
-    axis: 'x',
+    mode: 'nearest' as const,
+    axis: 'x' as const,
     intersect: false,
   },
   plugins: {
     decimation: {
       enabled: true,
-      algorithm: 'lttb',
+      algorithm: 'lttb' as const,
       samples: 500,
     },
   },
   scales: {
     x: {
-      type: 'time',
+      type: 'time' as const,
       ticks: {
-        source: 'auto',
+        source: 'auto' as const,
         // Disabled rotation for performance
         maxRotation: 0,
         autoSkip: true,

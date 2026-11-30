@@ -1,21 +1,23 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import 'chart.js/auto';
-import { Radar } from '../src';
-import { data } from '../sandboxes/radar/default/App';
+import { Radar } from '../src/index.js';
+import { data } from '../sandboxes/radar/default/App.js';
 
-export default {
+const meta = {
   title: 'Components/Radar',
   component: Radar,
-  parameters: {
-    layout: 'centered',
-  },
   args: {
     width: 500,
     height: 400,
   },
-};
+} satisfies Meta<typeof Radar>;
 
-export const Default = args => <Radar {...args} />;
+export default meta;
 
-Default.args = {
-  data,
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    data,
+  },
 };

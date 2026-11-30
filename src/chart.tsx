@@ -112,4 +112,6 @@ function ChartComponent<
   );
 }
 
-export const Chart = forwardRef(ChartComponent) as BaseChartComponent;
+export const Chart = /* @__PURE__ */ forwardRef(
+  ChartComponent
+) as BaseChartComponent;

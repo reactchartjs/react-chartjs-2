@@ -1,6 +1,9 @@
 {
   "parser": "@typescript-eslint/parser",
-  "plugins": ["@typescript-eslint", "prettier"],
+  "plugins": [
+    "@typescript-eslint",
+    "prettier"
+  ],
   "extends": [
     "standard",
     "standard-react",
@@ -22,11 +25,21 @@
     }
   },
   "rules": {
-    "curly": [2, "multi-line"],
-    "quotes": [2, "single", "avoid-escape"],
+    "curly": [
+      2,
+      "multi-line"
+    ],
+    "quotes": [
+      2,
+      "single",
+      "avoid-escape"
+    ],
     "react/display-name": 0,
     "react/jsx-boolean-value": 1,
-    "jsx-quotes": [1, "prefer-single"],
+    "jsx-quotes": [
+      1,
+      "prefer-single"
+    ],
     "react/jsx-no-undef": 1,
     "react/jsx-sort-props": 0,
     "react/jsx-uses-react": 1,
@@ -37,11 +50,24 @@
     "react/prop-types": 0,
     "react/react-in-jsx-scope": 0,
     "react/self-closing-comp": 1,
-    "semi": [2, "always"],
+    "semi": [
+      2,
+      "always"
+    ],
     "strict": 0,
     "no-use-before-define": 0,
     "@typescript-eslint/no-use-before-define": 2,
     "@typescript-eslint/consistent-type-imports": "error",
     "@typescript-eslint/no-import-type-side-effects": "error"
-  }
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.spec.tsx"
+      ],
+      "rules": {
+        "@typescript-eslint/no-explicit-any": "off"
+      }
+    }
+  ]
 }

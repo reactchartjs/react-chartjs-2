@@ -3,6 +3,7 @@ import type {
   DefaultDataPoint
 } from 'chart.js'
 import {
+  createElement,
   useEffect,
   useRef,
   forwardRef
@@ -117,16 +118,18 @@ function ChartComponent<
     return () => destroyChart()
   }, [])
 
-  return (
-    <canvas
-      ref={canvasRef}
-      role='img'
-      height={height}
-      width={width}
-      {...canvasProps}
-    >
-      {fallbackContent}
-    </canvas>
+  // createElement instead of JSX: strict ES module resolution, as in Node.js and webpack 5,
+  // cannot find `react/jsx-runtime` in React 16 and 17, which have no `exports` field (#1319)
+  return createElement(
+    'canvas',
+    {
+      ref: canvasRef,
+      role: 'img',
+      height,
+      width,
+      ...canvasProps
+    },
+    fallbackContent
   )
 }
 

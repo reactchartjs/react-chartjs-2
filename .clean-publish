@@ -1,6 +1,6 @@
 {
   "withoutPublish": true,
   "tempDir": "package",
-  "fields": ["tsd"],
-  "files": ["website"]
+  "fields": ["scripts", "publishConfig"],
+  "files": ["website", "sandboxes", "**/*.spec.{ts,tsx}"]
 }

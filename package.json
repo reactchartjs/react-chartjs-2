@@ -48,6 +48,7 @@
     "build": "run -p [ vite build ] emitDeclarations",
     "storybook": "storybook dev -p 6006 --no-open",
     "storybook:build": "storybook build",
+    "sandboxes:build": "pnpm -r --filter \"./sandboxes/**\" build",
     "lint": "eslint \"src/**/*.{ts,tsx}\" \"stories/**/*.{ts,tsx}\" \"sandboxes/**/*.{ts,tsx}\"",
     "test:unit": "vitest run --coverage",
     "test:unit:watch": "vitest watch",

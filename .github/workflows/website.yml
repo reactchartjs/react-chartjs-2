@@ -31,12 +31,8 @@ jobs:
       - name: Install website dependencies
         run: pnpm install
         working-directory: ./website
-      - name: Install sandbox dependencies
-        run: pnpm install
-        working-directory: ./sandboxes
       - name: Build sandboxes
-        run: pnpm build
-        working-directory: ./sandboxes
+        run: pnpm sandboxes:build
       - name: Copy sandboxes to website
         run: node sandboxes.js
         working-directory: ./website

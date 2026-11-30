@@ -64,9 +64,9 @@
     "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^17.0.0",
-    "@commitlint/config-conventional": "^17.0.0",
-    "@commitlint/cz-commitlint": "^17.0.0",
+    "@commitlint/cli": "^21.0.0",
+    "@commitlint/config-conventional": "^21.0.0",
+    "@commitlint/cz-commitlint": "^21.0.0",
     "@size-limit/preset-small-lib": "^11.2.0",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",

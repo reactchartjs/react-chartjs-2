@@ -1,13 +1,20 @@
 import { createRef } from 'react';
 import { afterEach, describe, it, expect } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import { Chart as ChartJS, LinearScale } from 'chart.js';
+import {
+  Chart as ChartJS,
+  ArcElement,
+  DoughnutController,
+  LinearScale,
+  PointElement,
+  ScatterController,
+} from 'chart.js';
 import type { Plugin } from 'chart.js';
 import type { ChartJSOrUndefined } from './types.js';
 import { Doughnut, Scatter } from './typedCharts.js';
 
 // The components register their controllers themselves
-ChartJS.register(LinearScale);
+ChartJS.register(ArcElement, LinearScale, PointElement);
 
 describe('typedCharts', () => {
   const data = {
@@ -19,13 +26,30 @@ describe('typedCharts', () => {
   });
 
   describe('Scatter', () => {
+    const scatterData = {
+      datasets: [{ data: [{ x: 1, y: 1 }] }],
+    };
+
     it('should render a scatter chart', () => {
       const ref = createRef<ChartJSOrUndefined<'scatter'>>();
 
-      render(<Scatter data={data} options={{ responsive: false }} ref={ref} />);
+      render(
+        <Scatter ref={ref} data={scatterData} options={{ responsive: false }} />
+      );
+
+      expect(ref.current?.getDatasetMeta(0).controller).toBeInstanceOf(
+        ScatterController
+      );
+    });
+
+    it('should pass the chart instance to a ref', () => {
+      const ref = createRef<ChartJSOrUndefined<'scatter'>>();
+
+      render(
+        <Scatter ref={ref} data={scatterData} options={{ responsive: false }} />
+      );
 
       expect(ref.current).toBeInstanceOf(ChartJS);
-      expect(ref.current?.config).toHaveProperty('type', 'scatter');
     });
 
     it('should accept plugins of its chart type', () => {
@@ -52,15 +76,38 @@ describe('typedCharts', () => {
   });
 
   describe('Doughnut', () => {
+    const doughnutData = {
+      datasets: [{ data: [1] }],
+    };
+
     it('should render a doughnut chart', () => {
       const ref = createRef<ChartJSOrUndefined<'doughnut'>>();
 
       render(
-        <Doughnut data={data} options={{ responsive: false }} ref={ref} />
+        <Doughnut
+          ref={ref}
+          data={doughnutData}
+          options={{ responsive: false }}
+        />
       );
 
-      expect(ref.current).toBeInstanceOf(ChartJS);
-      expect(ref.current?.config).toHaveProperty('type', 'doughnut');
+      expect(ref.current?.getDatasetMeta(0).controller).toBeInstanceOf(
+        DoughnutController
+      );
+    });
+
+    it('should pass options to the chart', () => {
+      const ref = createRef<ChartJSOrUndefined<'doughnut'>>();
+
+      render(
+        <Doughnut
+          ref={ref}
+          data={doughnutData}
+          options={{ responsive: false, cutout: '75%' }}
+        />
+      );
+
+      expect(ref.current?.options).toHaveProperty('cutout', '75%');
     });
 
     it('should accept options of its chart type', () => {

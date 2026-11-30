@@ -74,7 +74,8 @@ export default defineConfig({
         baseUrl: 'https://github.com/reactchartjs/react-chartjs-2/edit/master/website/'
       },
       components: {
-        Sidebar: './src/components/Sidebar.astro'
+        Sidebar: './src/components/Sidebar.astro',
+        PageSidebar: './src/components/PageSidebar.astro'
       },
       plugins: [
         llmsTxt({

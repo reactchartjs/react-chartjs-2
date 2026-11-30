@@ -15,6 +15,11 @@
   margin-top: 1.5rem;
 }
 
+/* No bar for a table of contents that is not shown */
+:root:has(.rc2-no-toc) {
+  --sl-mobile-toc-height: 0rem;
+}
+
 /* The logo sits beside the intro of the home page */
 .sl-markdown-content .rc2-logo {
   float: right;

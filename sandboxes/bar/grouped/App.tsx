@@ -5,10 +5,10 @@ import {
   BarElement,
   Title,
   Tooltip,
-  Legend,
-} from 'chart.js';
-import { Bar } from 'react-chartjs-2';
-import faker from 'faker';
+  Legend
+} from 'chart.js'
+import { Bar } from 'react-chartjs-2'
+import faker from 'faker'
 
 ChartJS.register(
   CategoryScale,
@@ -17,56 +17,70 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend
-);
+)
 
 export const options = {
   plugins: {
     title: {
       display: true,
-      text: 'Chart.js Bar Chart - Stacked',
-    },
+      text: 'Chart.js Bar Chart - Stacked'
+    }
   },
   responsive: true,
   interaction: {
     mode: 'index' as const,
-    intersect: false,
+    intersect: false
   },
   scales: {
     x: {
-      stacked: true,
+      stacked: true
     },
     y: {
-      stacked: true,
-    },
-  },
-};
+      stacked: true
+    }
+  }
+}
 
-const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
+const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July']
 
 export const data = {
   labels,
   datasets: [
     {
       label: 'Dataset 1',
-      data: labels.map(() => faker.datatype.number({ min: -1000, max: 1000 })),
+      data: labels.map(() => faker.datatype.number({
+        min: -1000,
+        max: 1000
+      })),
       backgroundColor: 'rgb(255, 99, 132)',
-      stack: 'Stack 0',
+      stack: 'Stack 0'
     },
     {
       label: 'Dataset 2',
-      data: labels.map(() => faker.datatype.number({ min: -1000, max: 1000 })),
+      data: labels.map(() => faker.datatype.number({
+        min: -1000,
+        max: 1000
+      })),
       backgroundColor: 'rgb(75, 192, 192)',
-      stack: 'Stack 0',
+      stack: 'Stack 0'
     },
     {
       label: 'Dataset 3',
-      data: labels.map(() => faker.datatype.number({ min: -1000, max: 1000 })),
+      data: labels.map(() => faker.datatype.number({
+        min: -1000,
+        max: 1000
+      })),
       backgroundColor: 'rgb(53, 162, 235)',
-      stack: 'Stack 1',
-    },
-  ],
-};
+      stack: 'Stack 1'
+    }
+  ]
+}
 
 export function App() {
-  return <Bar options={options} data={data} />;
+  return (
+    <Bar
+      options={options}
+      data={data}
+    />
+  )
 }

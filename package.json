@@ -88,7 +88,7 @@
     "chartjs-plugin-zoom": "^3.0.2",
     "clean-publish": "^5.0.0",
     "commitizen": "^4.2.4",
-    "date-fns": "^2.25.0",
+    "date-fns": "^4.0.0",
     "del-cli": "^7.0.0",
     "faker": "^5.5.3",
     "happy-dom": "^20.0.0",

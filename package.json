@@ -92,7 +92,7 @@
     "del-cli": "^7.0.0",
     "faker": "^5.5.3",
     "happy-dom": "^20.0.0",
-    "nano-staged": "^0.8.0",
+    "nano-staged": "^0.9.0",
     "oxlint": "^1.95.0",
     "oxlint-tsgolint": "^7.0.2009",
     "react": "^19.0.0",

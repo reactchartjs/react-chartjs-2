@@ -1,19 +1,43 @@
-# See https://help.github.com/ignore-files/ for more about ignoring files.
+# Logs
+logs
+*.log
+npm-debug.log*
 
-# dependencies
+# Coverage directory used by tools like istanbul
+coverage
+
+# Dependency directory
 node_modules
 
-# builds
-package
+# Optional npm cache directory
+.npm
+
+# OS stuff
+._*
+.DS_Store
+
+# Some caches
+.*cache
+
+# Compiled dist
 dist
+package
+build
 storybook-static
 
-# misc
-.DS_Store
+# Env files
 .env
 .env.*
 
-npm-debug.log*
+# IDE files
+.idea
+.vscode
 
-# testing
-coverage
+# Temporary files
+tmp
+
+# Staff
+.vite*
+.codex
+.claude
+.agents

@@ -36,6 +36,20 @@
       "skillPath": "skills/project/SKILL.md",
       "computedHash": "8639ae8be1a2038b928a4a31cb03913e9ea4a3a16570286ce5e2cf2e7417f18a"
     },
+    "setup-simple-release-action": {
+      "source": "TrigenSoftware/simple-release",
+      "commit": "ee2e70fe09c2b18644c6afc3935de07adb9de7d3",
+      "sourceType": "github",
+      "skillPath": "skills/setup-simple-release-action/SKILL.md",
+      "computedHash": "1bcce8c33ac51ab49086af8601f9598fcd4a6bd8c7dc51704a6c63613aac7e03"
+    },
+    "simple-release-action": {
+      "source": "TrigenSoftware/simple-release",
+      "commit": "ee2e70fe09c2b18644c6afc3935de07adb9de7d3",
+      "sourceType": "github",
+      "skillPath": "skills/simple-release-action/SKILL.md",
+      "computedHash": "e30793cc93aa7e2ba0a31c31a5e9eee343c20b9caeba05d0a45c1f60567b3942"
+    },
     "size-limit": {
       "source": "TrigenSoftware/scripts",
       "commit": "61e25d4029400b940a4067ae3fe032e9f2e4e38a",

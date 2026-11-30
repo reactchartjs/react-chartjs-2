@@ -73,6 +73,11 @@ export default defineConfig({
           label: 'GitHub',
           icon: 'github',
           href: 'https://github.com/reactchartjs/react-chartjs-2'
+        },
+        {
+          label: 'Questions in GitHub Discussions',
+          icon: 'comment-alt',
+          href: 'https://github.com/reactchartjs/react-chartjs-2/discussions/categories/q-a'
         }
       ],
       editLink: {

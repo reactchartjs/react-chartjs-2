@@ -30,7 +30,7 @@ body:
       label: Reproduction
       description: |
         Please provide issue reproduction.
-        You can give a link to a repository with the reproduction or make a fork of [this sandbox](https://codesandbox.io/s/github/reactchartjs/react-chartjs-2/tree/master/sandboxes/chart/ref) and reproduce the issue there.
+        You can give a link to a repository with the reproduction or make a fork of [this sandbox](https://stackblitz.com/github/reactchartjs/react-chartjs-2/tree/master/sandboxes/chart/ref) and reproduce the issue there.
     validations:
       required: true
 

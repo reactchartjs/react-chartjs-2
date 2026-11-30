@@ -25,10 +25,8 @@ jobs:
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install
-      - name: Build package
-        run: pnpm build
       - name: Check types
-        run: pnpm test:typings
+        run: pnpm test:types
   lint:
     runs-on: ubuntu-latest
     name: lint
@@ -47,7 +45,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install
       - name: Lint files
-        run: pnpm test:lint
+        run: pnpm lint
   unit:
     runs-on: ubuntu-latest
     name: unit

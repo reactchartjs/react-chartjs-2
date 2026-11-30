@@ -28,23 +28,14 @@ jobs:
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install
-      - name: Install website dependencies
-        run: pnpm install
-        working-directory: ./website
-      - name: Build sandboxes
-        run: pnpm sandboxes:build
-      - name: Copy sandboxes to website
-        run: node sandboxes.js
-        working-directory: ./website
       - name: Build website
-        run: pnpm build
-        working-directory: ./website
+        run: pnpm docs:build
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: './website/build'
+          path: './website/dist'
   deploy:
     needs: build
     environment:

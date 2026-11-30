@@ -49,6 +49,7 @@
     "storybook": "storybook dev -p 6006 --no-open",
     "storybook:build": "storybook build",
     "sandboxes:build": "pnpm -r --filter \"./sandboxes/**\" build",
+    "docs:build": "run sandboxes:build [ pnpm --filter website build ]",
     "lint": "oxlint",
     "test:unit": "vitest run --coverage",
     "test:unit:watch": "vitest watch",

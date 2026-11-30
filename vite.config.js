@@ -13,8 +13,11 @@ export default defineConfig({
         index: './src/index.ts'
       }
     },
-    rollupOptions: {
-      external: id => /^(react|chart\.js)(\/|$)/.test(id)
+    rolldownOptions: {
+      external: id => /^(react|chart\.js)(\/|$)/.test(id),
+      output: {
+        topLevelVar: false
+      }
     },
     sourcemap: true,
     minify: false,

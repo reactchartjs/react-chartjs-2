@@ -621,7 +621,7 @@ describe('Chart', () => {
     )
 
     expect(update).toHaveBeenCalledTimes(1)
-    expect(update).toBeCalledWith('active')
+    expect(update).toHaveBeenCalledWith('active')
   })
 
   it('should accept plugins of its chart type', () => {

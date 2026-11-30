@@ -18,7 +18,7 @@ import {
   Legend
 } from 'chart.js'
 import { Chart } from 'react-chartjs-2'
-import faker from 'faker'
+import { faker } from '@faker-js/faker'
 
 ChartJS.register(
   LineController,
@@ -47,14 +47,14 @@ export const data = {
   datasets: [
     {
       label: 'Dataset 1',
-      data: labels.map(() => faker.datatype.number({
+      data: labels.map(() => faker.number.int({
         min: -1000,
         max: 1000
       }))
     },
     {
       label: 'Dataset 2',
-      data: labels.map(() => faker.datatype.number({
+      data: labels.map(() => faker.number.int({
         min: -1000,
         max: 1000
       }))
@@ -63,11 +63,11 @@ export const data = {
 }
 
 function createGradient(ctx: CanvasRenderingContext2D, area: ChartArea) {
-  const colorStart = faker.random.arrayElement(colors)
-  const colorMid = faker.random.arrayElement(
+  const colorStart = faker.helpers.arrayElement(colors)
+  const colorMid = faker.helpers.arrayElement(
     colors.filter(color => color !== colorStart)
   )
-  const colorEnd = faker.random.arrayElement(
+  const colorEnd = faker.helpers.arrayElement(
     colors.filter(color => color !== colorStart && color !== colorMid)
   )
   const gradient = ctx.createLinearGradient(0, area.bottom, 0, area.top)

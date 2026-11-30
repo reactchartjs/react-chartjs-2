@@ -1,4 +1,4 @@
-import faker from 'faker'
+import { faker } from '@faker-js/faker'
 import { colorRed } from './data.js'
 
 export const dynamicOptions = {
@@ -18,7 +18,7 @@ export function getDynamicData() {
         label: 'Scale',
         data: Array.from({
           length: 6
-        }, () => faker.datatype.number({
+        }, () => faker.number.int({
           min: -10,
           max: 10
         })),
@@ -125,7 +125,7 @@ export function getDecimationData() {
     length: 100000
   }, (_, i) => ({
     x: start + i * 30000,
-    y: faker.datatype.number({
+    y: faker.number.int({
       min: 0,
       max: Math.random() < 0.001 ? 100 : 20
     })

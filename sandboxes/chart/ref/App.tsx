@@ -15,7 +15,7 @@ import {
   Tooltip
 } from 'chart.js'
 import { Chart } from 'react-chartjs-2'
-import faker from 'faker'
+import { faker } from '@faker-js/faker'
 
 ChartJS.register(
   LineController,
@@ -40,7 +40,7 @@ export const data = {
       borderColor: 'rgb(255, 99, 132)',
       borderWidth: 2,
       fill: false,
-      data: labels.map(() => faker.datatype.number({
+      data: labels.map(() => faker.number.int({
         min: -1000,
         max: 1000
       }))
@@ -49,7 +49,7 @@ export const data = {
       type: 'bar' as const,
       label: 'Dataset 2',
       backgroundColor: 'rgb(75, 192, 192)',
-      data: labels.map(() => faker.datatype.number({
+      data: labels.map(() => faker.number.int({
         min: -1000,
         max: 1000
       })),
@@ -60,7 +60,7 @@ export const data = {
       type: 'bar' as const,
       label: 'Dataset 3',
       backgroundColor: 'rgb(53, 162, 235)',
-      data: labels.map(() => faker.datatype.number({
+      data: labels.map(() => faker.number.int({
         min: -1000,
         max: 1000
       }))

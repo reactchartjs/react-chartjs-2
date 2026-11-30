@@ -6,7 +6,12 @@
     "types": [
       "node",
       "@testing-library/jest-dom/vitest"
-    ]
+    ],
+    "paths": {
+      "react-chartjs-2": [
+        "./src/index.ts"
+      ]
+    }
   },
   "include": [
     "src",

@@ -1,46 +1,48 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import 'chart.js/auto';
-import { Bar } from '../src';
-import * as verticalBar from '../sandboxes/bar/vertical/App';
-import * as horizontalBar from '../sandboxes/bar/horizontal/App';
-import * as stackedBar from '../sandboxes/bar/stacked/App';
-import * as groupedBar from '../sandboxes/bar/grouped/App';
+import { Bar } from '../src/index.js';
+import * as verticalBar from '../sandboxes/bar/vertical/App.js';
+import * as horizontalBar from '../sandboxes/bar/horizontal/App.js';
+import * as stackedBar from '../sandboxes/bar/stacked/App.js';
+import * as groupedBar from '../sandboxes/bar/grouped/App.js';
 
-export default {
+const meta = {
   title: 'Components/Bar',
   component: Bar,
-  parameters: {
-    layout: 'centered',
-  },
   args: {
     width: 500,
     height: 400,
   },
+} satisfies Meta<typeof Bar>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Vertical: Story = {
+  args: {
+    data: verticalBar.data,
+    options: verticalBar.options,
+  },
 };
 
-export const Vertical = args => <Bar {...args} />;
-
-Vertical.args = {
-  data: verticalBar.data,
-  options: verticalBar.options,
+export const Horizontal: Story = {
+  args: {
+    data: horizontalBar.data,
+    options: horizontalBar.options,
+  },
 };
 
-export const Horizontal = args => <Bar {...args} />;
-
-Horizontal.args = {
-  data: horizontalBar.data,
-  options: horizontalBar.options,
+export const Stacked: Story = {
+  args: {
+    data: stackedBar.data,
+    options: stackedBar.options,
+  },
 };
 
-export const Stacked = args => <Bar {...args} />;
-
-Stacked.args = {
-  data: stackedBar.data,
-  options: stackedBar.options,
-};
-
-export const Grouped = args => <Bar {...args} />;
-
-Grouped.args = {
-  data: groupedBar.data,
-  options: groupedBar.options,
+export const Grouped: Story = {
+  args: {
+    data: groupedBar.data,
+    options: groupedBar.options,
+  },
 };

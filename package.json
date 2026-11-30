@@ -6,6 +6,7 @@
   "author": "Jeremy Ayerst",
   "license": "MIT",
   "homepage": "https://react-chartjs-2.js.org",
+  "funding": "https://ko-fi.com/dangreen",
   "repository": {
     "type": "git",
     "url": "https://github.com/reactchartjs/react-chartjs-2.git"

@@ -8,7 +8,7 @@ Working notes for agents (and humans) contributing to this repository.
 
 - **Stay thin.** Anything Chart.js already does belongs to Chart.js. New props and options are added only when they cannot be expressed through Chart.js `options`, `plugins` or a ref to the chart instance.
 - **Bundle size matters.** The package is tree-shakeable and its size is a tested contract (`.size-limit.json`): a consumer pays only for the components they import. Follow the `tree-shaking` and `size-limit` skills.
-- **Compatibility is part of the API.** The package supports every React version from the `peerDependencies` range and ships both ESM and CommonJS builds: CommonJS support was removed once and restored in v5.1 after users broke. Changing either is a breaking change.
+- **Compatibility is part of the API.** The package supports every React version from the `peerDependencies` range. Since v6 it ships only the ES module build, which Node.js 20.19+ and 22.12+ can also `require()`. Narrowing either is a breaking change.
 
 ## Repository layout
 

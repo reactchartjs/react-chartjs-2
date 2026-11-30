@@ -91,7 +91,7 @@
     "date-fns": "^2.25.0",
     "del-cli": "^7.0.0",
     "faker": "^5.5.3",
-    "happy-dom": "^20.0.0",
+    "happy-dom": "^21.0.0",
     "nano-staged": "^0.8.0",
     "oxlint": "^1.95.0",
     "oxlint-tsgolint": "^7.0.2009",

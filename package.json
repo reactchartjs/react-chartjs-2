@@ -24,14 +24,17 @@
   ],
   "sideEffects": false,
   "types": "./dist/index.d.ts",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
   "publishConfig": {
-    "main": "./dist/index.cjs",
-    "module": "./dist/index.js",
     "exports": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
     },
     "directory": "package",
     "linkDirectory": false
@@ -45,7 +48,9 @@
     "prepublishOnly": "run test build clear:package clean-publish",
     "postpublish": "pnpm clear:package",
     "emitDeclarations": "tsc --emitDeclarationOnly -p tsconfig.build.json",
-    "build": "run -p [ vite build ] emitDeclarations",
+    "clear:dist": "del ./dist",
+    "build:dist": "run -p [ vite build ] emitDeclarations",
+    "build": "run clear:dist build:dist",
     "storybook": "storybook dev -p 6006 --no-open",
     "storybook:build": "storybook build",
     "sandboxes:build": "pnpm -r --filter \"./sandboxes/**\" build",

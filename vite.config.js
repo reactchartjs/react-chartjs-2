@@ -16,7 +16,9 @@ export default defineConfig({
     rolldownOptions: {
       external: id => /^(react|chart\.js)(\/|$)/.test(id),
       output: {
-        topLevelVar: false
+        topLevelVar: false,
+        // rolldown adds the directive only when the sources have it, and CommonJS of the package always ran strict
+        strict: true
       }
     },
     sourcemap: true,

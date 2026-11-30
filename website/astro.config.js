@@ -43,7 +43,7 @@ export default defineConfig({
       logo: {
         src: './src/assets/logo.svg'
       },
-      favicon: '/favicon.ico',
+      favicon: '/img/favicon.ico',
       head: [
         {
           tag: 'meta',

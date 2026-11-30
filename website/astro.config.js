@@ -2,7 +2,10 @@ import { defineConfig } from 'astro/config'
 import { unified } from '@astrojs/markdown-remark'
 import starlight from '@astrojs/starlight'
 import llmsTxt from 'starlight-llms-txt'
-import { rehypeTrailingSlash } from './rehype.js'
+import {
+  rehypeExternalLinks,
+  rehypeTrailingSlash
+} from './rehype.js'
 
 const isProduction = process.env.NODE_ENV === 'production'
 const chartTags = [
@@ -23,7 +26,7 @@ export default defineConfig({
   trailingSlash: 'always',
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeTrailingSlash]
+      rehypePlugins: [rehypeTrailingSlash, rehypeExternalLinks]
     })
   },
   // Pages of the Docusaurus website that have no counterpart

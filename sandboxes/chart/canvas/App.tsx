@@ -1,5 +1,12 @@
-import { useRef, useEffect, useState } from 'react';
-import type { ChartData, ChartArea } from 'chart.js';
+import type {
+  ChartData,
+  ChartArea
+} from 'chart.js'
+import {
+  useRef,
+  useEffect,
+  useState
+} from 'react'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -8,10 +15,10 @@ import {
   PointElement,
   LineElement,
   Tooltip,
-  Legend,
-} from 'chart.js';
-import { Chart } from 'react-chartjs-2';
-import faker from 'faker';
+  Legend
+} from 'chart.js'
+import { Chart } from 'react-chartjs-2'
+import faker from 'faker'
 
 ChartJS.register(
   LineController,
@@ -21,9 +28,9 @@ ChartJS.register(
   LineElement,
   Tooltip,
   Legend
-);
+)
 
-const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
+const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July']
 const colors = [
   'red',
   'orange',
@@ -32,64 +39,75 @@ const colors = [
   'green',
   'teal',
   'blue',
-  'purple',
-];
+  'purple'
+]
 
 export const data = {
   labels,
   datasets: [
     {
       label: 'Dataset 1',
-      data: labels.map(() => faker.datatype.number({ min: -1000, max: 1000 })),
+      data: labels.map(() => faker.datatype.number({
+        min: -1000,
+        max: 1000
+      }))
     },
     {
       label: 'Dataset 2',
-      data: labels.map(() => faker.datatype.number({ min: -1000, max: 1000 })),
-    },
-  ],
-};
+      data: labels.map(() => faker.datatype.number({
+        min: -1000,
+        max: 1000
+      }))
+    }
+  ]
+}
 
 function createGradient(ctx: CanvasRenderingContext2D, area: ChartArea) {
-  const colorStart = faker.random.arrayElement(colors);
+  const colorStart = faker.random.arrayElement(colors)
   const colorMid = faker.random.arrayElement(
     colors.filter(color => color !== colorStart)
-  );
+  )
   const colorEnd = faker.random.arrayElement(
     colors.filter(color => color !== colorStart && color !== colorMid)
-  );
+  )
+  const gradient = ctx.createLinearGradient(0, area.bottom, 0, area.top)
 
-  const gradient = ctx.createLinearGradient(0, area.bottom, 0, area.top);
+  gradient.addColorStop(0, colorStart)
+  gradient.addColorStop(0.5, colorMid)
+  gradient.addColorStop(1, colorEnd)
 
-  gradient.addColorStop(0, colorStart);
-  gradient.addColorStop(0.5, colorMid);
-  gradient.addColorStop(1, colorEnd);
-
-  return gradient;
+  return gradient
 }
 
 export function App() {
-  const chartRef = useRef<ChartJS>(null);
+  const chartRef = useRef<ChartJS>(null)
   const [chartData, setChartData] = useState<ChartData<'bar'>>({
-    datasets: [],
-  });
+    datasets: []
+  })
 
   useEffect(() => {
-    const chart = chartRef.current;
+    const chart = chartRef.current
 
     if (!chart) {
-      return;
+      return
     }
 
     const chartData = {
       ...data,
       datasets: data.datasets.map(dataset => ({
         ...dataset,
-        borderColor: createGradient(chart.ctx, chart.chartArea),
-      })),
-    };
+        borderColor: createGradient(chart.ctx, chart.chartArea)
+      }))
+    }
 
-    setChartData(chartData);
-  }, []);
+    setChartData(chartData)
+  }, [])
 
-  return <Chart ref={chartRef} type='line' data={chartData} />;
+  return (
+    <Chart
+      ref={chartRef}
+      type='line'
+      data={chartData}
+    />
+  )
 }

@@ -3,11 +3,11 @@ import {
   RadialLinearScale,
   ArcElement,
   Tooltip,
-  Legend,
-} from 'chart.js';
-import { PolarArea } from 'react-chartjs-2';
+  Legend
+} from 'chart.js'
+import { PolarArea } from 'react-chartjs-2'
 
-ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
+ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend)
 
 export const data = {
   labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
@@ -21,13 +21,13 @@ export const data = {
         'rgba(255, 206, 86, 0.5)',
         'rgba(75, 192, 192, 0.5)',
         'rgba(153, 102, 255, 0.5)',
-        'rgba(255, 159, 64, 0.5)',
+        'rgba(255, 159, 64, 0.5)'
       ],
-      borderWidth: 1,
-    },
-  ],
-};
+      borderWidth: 1
+    }
+  ]
+}
 
 export function App() {
-  return <PolarArea data={data} />;
+  return <PolarArea data={data}/>
 }

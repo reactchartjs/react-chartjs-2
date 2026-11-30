@@ -1,6 +1,6 @@
-import { defineConfig } from 'vite';
-import { configDefaults } from 'vitest/config';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite'
+import { configDefaults } from 'vitest/config'
+import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
@@ -10,32 +10,32 @@ export default defineConfig({
       // CommonJS stays: it was dropped once and restored in v5.1
       formats: ['es', 'cjs'],
       entry: {
-        index: './src/index.ts',
-      },
+        index: './src/index.ts'
+      }
     },
     rollupOptions: {
-      external: id => /^(react|chart\.js)(\/|$)/.test(id),
+      external: id => /^(react|chart\.js)(\/|$)/.test(id)
     },
     sourcemap: true,
     minify: false,
-    emptyOutDir: false,
+    emptyOutDir: false
   },
   test: {
     environment: 'happy-dom',
     setupFiles: ['@testing-library/jest-dom/vitest', 'vitest-canvas-mock'],
     server: {
       deps: {
-        inline: ['vitest-canvas-mock'],
-      },
+        inline: ['vitest-canvas-mock']
+      }
     },
     exclude: [...configDefaults.exclude, './package'],
     coverage: {
       reporter: ['lcovonly', 'text'],
-      include: ['src/**/*'],
+      include: ['src/**/*']
     },
     typecheck: {
       enabled: true,
-      include: ['**/*.spec.tsx'],
-    },
-  },
-});
+      include: ['**/*.spec.tsx']
+    }
+  }
+})

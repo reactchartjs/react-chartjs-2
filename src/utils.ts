@@ -1,99 +1,99 @@
-import type { MouseEvent } from 'react';
+import type { MouseEvent } from 'react'
 import type {
   ChartType,
   ChartData,
   DefaultDataPoint,
   ChartDataset,
   ChartOptions,
-  Chart,
-} from 'chart.js';
+  Chart
+} from 'chart.js'
+import type { ForwardedRef } from './types.js'
 
-import type { ForwardedRef } from './types.js';
-
-const defaultDatasetIdKey = 'label';
+const defaultDatasetIdKey = 'label'
 
 export function reforwardRef<T>(ref: ForwardedRef<T>, value: T) {
   if (typeof ref === 'function') {
-    ref(value);
+    ref(value)
   } else if (ref) {
-    ref.current = value;
+    ref.current = value
   }
 }
 
 export function setOptions<
   TType extends ChartType = ChartType,
   TData = DefaultDataPoint<TType>,
-  TLabel = unknown,
+  TLabel = unknown
 >(chart: Chart<TType, TData, TLabel>, nextOptions: ChartOptions<TType>) {
-  const options = chart.options;
+  const options = chart.options
 
   if (options && nextOptions) {
-    Object.assign(options, nextOptions);
+    Object.assign(options, nextOptions)
   }
 }
 
 export function setLabels<
   TType extends ChartType = ChartType,
   TData = DefaultDataPoint<TType>,
-  TLabel = unknown,
+  TLabel = unknown
 >(
   currentData: ChartData<TType, TData, TLabel>,
   nextLabels: TLabel[] | undefined
 ) {
-  currentData.labels = nextLabels;
+  currentData.labels = nextLabels
 }
 
 export function setDatasets<
   TType extends ChartType = ChartType,
   TData = DefaultDataPoint<TType>,
-  TLabel = unknown,
+  TLabel = unknown
 >(
   currentData: ChartData<TType, TData, TLabel>,
   nextDatasets: ChartDataset<TType, TData>[],
   datasetIdKey = defaultDatasetIdKey
 ) {
-  const addedDatasets: ChartDataset<TType, TData>[] = [];
+  const addedDatasets: ChartDataset<TType, TData>[] = []
 
   currentData.datasets = nextDatasets.map(
     (nextDataset: Record<string, unknown>) => {
       // given the new set, find it's current match
       const currentDataset = currentData.datasets.find(
-        (dataset: Record<string, unknown>) =>
-          dataset[datasetIdKey] === nextDataset[datasetIdKey]
-      );
+        (dataset: Record<string, unknown>) => dataset[datasetIdKey] === nextDataset[datasetIdKey]
+      )
 
       // There is no original to update, so simply add new one
       if (
-        !currentDataset ||
-        !nextDataset.data ||
-        addedDatasets.includes(currentDataset)
+        !currentDataset
+        || !nextDataset.data
+        || addedDatasets.includes(currentDataset)
       ) {
-        return { ...nextDataset } as ChartDataset<TType, TData>;
+        return {
+          ...nextDataset
+        } as ChartDataset<TType, TData>
       }
 
-      addedDatasets.push(currentDataset);
+      addedDatasets.push(currentDataset)
 
-      Object.assign(currentDataset, nextDataset);
+      Object.assign(currentDataset, nextDataset)
 
-      return currentDataset;
+      return currentDataset
     }
-  );
+  )
 }
 
 export function cloneData<
   TType extends ChartType = ChartType,
   TData = DefaultDataPoint<TType>,
-  TLabel = unknown,
+  TLabel = unknown
 >(data: ChartData<TType, TData, TLabel>, datasetIdKey = defaultDatasetIdKey) {
   const nextData: ChartData<TType, TData, TLabel> = {
     labels: [],
-    datasets: [],
-  };
+    datasets: []
+  }
 
-  setLabels(nextData, data.labels);
-  setDatasets(nextData, data.datasets, datasetIdKey);
+  setLabels(nextData, data.labels)
+  setDatasets(nextData, data.datasets, datasetIdKey)
 
-  return nextData;
+  return nextData
 }
 
 /**
@@ -109,9 +109,11 @@ export function getDatasetAtEvent(
   return chart.getElementsAtEventForMode(
     event.nativeEvent,
     'dataset',
-    { intersect: true },
+    {
+      intersect: true
+    },
     false
-  );
+  )
 }
 
 /**
@@ -127,9 +129,11 @@ export function getElementAtEvent(
   return chart.getElementsAtEventForMode(
     event.nativeEvent,
     'nearest',
-    { intersect: true },
+    {
+      intersect: true
+    },
     false
-  );
+  )
 }
 
 /**
@@ -145,7 +149,9 @@ export function getElementsAtEvent(
   return chart.getElementsAtEventForMode(
     event.nativeEvent,
     'index',
-    { intersect: true },
+    {
+      intersect: true
+    },
     false
-  );
+  )
 }

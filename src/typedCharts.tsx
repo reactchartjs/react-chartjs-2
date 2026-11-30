@@ -25,9 +25,12 @@ function createTypedChart<T extends ChartType>(
 ) {
   ChartJS.register(registerables);
 
-  return forwardRef<ChartJSOrUndefined<T>, Omit<ChartProps<T>, 'type'>>(
-    (props, ref) => <Chart {...props} ref={ref} type={type} />
-  ) as TypedChartComponent<T>;
+  return /* @__PURE__ */ forwardRef<
+    ChartJSOrUndefined<T>,
+    Omit<ChartProps<T>, 'type'>
+  >((props, ref) => (
+    <Chart {...props} ref={ref} type={type} />
+  )) as TypedChartComponent<T>;
 }
 
 export const Line = /* #__PURE__ */ createTypedChart('line', LineController);

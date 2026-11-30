@@ -1,5 +1,10 @@
+packages:
+  - sandboxes/*/*
 strictPeerDependencies: false
 allowBuilds:
   '@swc/core': true
   esbuild: true
   simple-git-hooks: true
+overrides:
+  # The sandboxes run on the sources of the package; StackBlitz installs them with the package from npm
+  react-chartjs-2: workspace:*

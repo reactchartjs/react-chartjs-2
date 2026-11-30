@@ -1,10 +1,5 @@
 {
   "extends": "../tsconfig.json",
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "react-chartjs-2": ["../src"]
-    }
-  },
-  "include": ["."]
+  "include": ["."],
+  "exclude": ["**/node_modules", "**/dist"]
 }

@@ -26,6 +26,8 @@ export default defineConfig({
   trailingSlash: 'always',
   markdown: {
     processor: unified({
+      // Docusaurus kept straight quotes and dots, and error messages are quoted as they are
+      smartypants: false,
       rehypePlugins: [rehypeTrailingSlash, rehypeExternalLinks]
     })
   },

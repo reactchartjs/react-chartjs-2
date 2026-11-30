@@ -11,8 +11,39 @@
   --sl-color-accent-high: #1f1d5c;
 }
 
-.rc2-ad {
-  margin-top: 1.5rem;
+/* The ad sits at the bottom of the right sidebar, under the table of contents */
+@media (min-width: 72rem) {
+  .right-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The right sidebar is as wide as the screen: the column is at least as wide as a sidebar */
+  .rc2-bwndw-aside {
+    max-width: var(--sl-sidebar-width);
+    margin-top: auto;
+    padding-block: 1rem;
+  }
+}
+
+/* Without the right sidebar, the ad follows the text of the page */
+.rc2-bwndw-main {
+  max-width: var(--sl-sidebar-width);
+  margin: 2rem auto 0;
+}
+
+/* The ad already sets the footer apart from the text */
+.rc2-bwndw-main ~ footer .meta {
+  margin-top: 1rem;
+}
+
+/* A long table of contents scrolls by itself, so the ad stays in view */
+@media (min-width: 72rem) and (min-height: 40rem) {
+  .right-sidebar-panel {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
 }
 
 /* No bar for a table of contents that is not shown */

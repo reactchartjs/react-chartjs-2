@@ -1,0 +1,16 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro'
+import Bwndw from './Bwndw.astro'
+
+// The pages with the right sidebar, where the other block is
+const { toc } = Astro.locals.starlightRoute
+---
+
+{toc && (
+  <>
+    <Bwndw id='bwndw-main' wide={false} class='rc2-bwndw-main lg:sl-hidden' />
+    {/* After both blocks, so the one that does not fit the screen is gone when it runs */}
+    <script is:inline async src='https://media.ethicalads.io/media/client/ethicalads.min.js'></script>
+  </>
+)}
+<Default />

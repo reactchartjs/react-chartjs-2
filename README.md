@@ -1,6 +1,6 @@
 # react-chartjs-2
 
-<img align="right" width="150" height="150" alt="Logo" src="website/static/img/logo.svg">
+<img align="right" width="150" height="150" alt="Logo" src="website/src/assets/logo.svg">
 
 React components for <a href="https://www.chartjs.org">Chart.js</a>, the most popular charting library.
 
@@ -32,7 +32,7 @@ Supports Chart.js v4 and v3.
 <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
 <a href="#docs">Docs</a>
 <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-<a href="https://stackoverflow.com/questions/tagged/react-chartjs-2">Stack Overflow</a>
+<a href="https://react-chartjs-2.js.org/faq/">FAQ</a>
 <br />
 <hr />
 
@@ -60,12 +60,12 @@ import { Doughnut } from 'react-chartjs-2';
 
 ## Docs
 
-- [Migration to v4](https://react-chartjs-2.js.org/docs/migration-to-v4)
-- [Working with datasets](https://react-chartjs-2.js.org/docs/working-with-datasets)
-- [Working with events](https://react-chartjs-2.js.org/docs/working-with-events)
-- [FAQ](https://react-chartjs-2.js.org/faq)
-- [Components](https://react-chartjs-2.js.org/components)
-- [Examples](https://react-chartjs-2.js.org/examples)
+- [Migration to v4](https://react-chartjs-2.js.org/docs/migration-to-v4/)
+- [Working with datasets](https://react-chartjs-2.js.org/docs/working-with-datasets/)
+- [Working with events](https://react-chartjs-2.js.org/docs/working-with-events/)
+- [FAQ](https://react-chartjs-2.js.org/faq/)
+- [Components](https://react-chartjs-2.js.org/components/)
+- [Examples](https://react-chartjs-2.js.org/examples/)
 
 ## License
 

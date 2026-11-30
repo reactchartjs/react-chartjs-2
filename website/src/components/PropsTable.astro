@@ -46,6 +46,7 @@ if (!doc) {
 function formatType(type: string) {
   return type
     .replace(/ \| undefined$/, '')
+    .replace(/ChartJSOrUndefined<([^>]+)>/, 'Chart<$1>')
     .replace(/^_DeepPartialObject<CoreChartOptions<([^>]+)>[\s\S]*$/, 'ChartOptions<$1>')
 }
 

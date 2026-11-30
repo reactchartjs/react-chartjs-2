@@ -7,8 +7,7 @@ export default defineConfig({
   build: {
     target: 'esnext',
     lib: {
-      // CommonJS stays: it was dropped once and restored in v5.1
-      formats: ['es', 'cjs'],
+      formats: ['es'],
       entry: {
         index: './src/index.ts'
       }
@@ -16,9 +15,7 @@ export default defineConfig({
     rolldownOptions: {
       external: id => /^(react|chart\.js)(\/|$)/.test(id),
       output: {
-        topLevelVar: false,
-        // rolldown adds the directive only when the sources have it, and CommonJS of the package always ran strict
-        strict: true
+        topLevelVar: false
       }
     },
     sourcemap: true,

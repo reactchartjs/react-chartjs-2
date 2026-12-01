@@ -1,6 +1,9 @@
 ---
 title: "Examples"
-description: "List of react-chartjs-2 usage examples."
+description: "Live examples of react-chartjs-2: bar, line, area, pie, doughnut, polar area, radar, scatter, bubble and mixed charts in React, with code to edit in StackBlitz."
+head:
+  - tag: title
+    content: "React Chart Examples | react-chartjs-2"
 prev: false
 ---
 

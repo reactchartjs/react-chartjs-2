@@ -28,7 +28,10 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/starlight": "^0.43.2",
+    "@fontsource/inter": "^5.3.0",
     "astro": "^7.4.13",
+    "astro-og-canvas": "^0.13.3",
+    "canvaskit-wasm": "^0.42.0",
     "react-docgen-typescript": "^2.4.0",
     "starlight-llms-txt": "^0.12.0"
   },

@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-description: "Frequently asked questions about react-chartjs-2."
+description: "Answers to frequent questions about react-chartjs-2: the size of a chart, the Chart.js instance, plugins, registration errors, TypeScript and ES modules."
 prev: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Migration to v5"
-description: "react-chartjs-2 migration guide to v5"
+description: "Migrate to react-chartjs-2 v5 for Chart.js v4: v5.0 is ESM only, and v5.1 supports CommonJS again."
 ---
 
 ## v5.0

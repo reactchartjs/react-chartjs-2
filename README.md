@@ -4,7 +4,7 @@
 
 React components for <a href="https://www.chartjs.org">Chart.js</a>, the most popular charting library.
 
-Supports Chart.js v4 and v3.
+Supports Chart.js v4. For Chart.js v3, see [Using with Chart.js v3](https://react-chartjs-2.js.org/docs/chartjs-v3/).
 
 [![NPM version][npm]][npm-url]
 [![Downloads][downloads]][downloads-url]
@@ -48,7 +48,7 @@ yarn add react-chartjs-2 chart.js
 npm i react-chartjs-2 chart.js
 ```
 
-We recommend using `chart.js@^4.0.0`.
+react-chartjs-2 needs `chart.js@^4.1.1`.
 
 Then, import and use individual components:
 

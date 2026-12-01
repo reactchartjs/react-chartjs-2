@@ -106,6 +106,7 @@ export default defineConfig({
         PageSidebar: './src/components/PageSidebar.astro',
         Footer: './src/components/Footer.astro'
       },
+      routeMiddleware: './src/routeData.ts',
       plugins: [
         llmsTxt({
           projectName: 'react-chartjs-2',

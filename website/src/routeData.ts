@@ -34,4 +34,20 @@ export const onRequest = defineRouteMiddleware(({ locals, site }) => {
       content: image
     }
   })
+
+  // Google takes the site name for search results from WebSite structured data on the home page
+  if (!id) {
+    head.push({
+      tag: 'script',
+      attrs: {
+        type: 'application/ld+json'
+      },
+      content: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'react-chartjs-2',
+        url: new URL('/', site).href
+      })
+    })
+  }
 })

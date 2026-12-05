@@ -3,6 +3,9 @@ title: "How to fix \"Property 'type' is missing\" error?"
 description: "Fix the TypeScript error \"Property 'type' is missing\" in react-chartjs-2: pass type to <Chart>, or type the props of a wrapper without it."
 sidebar:
   order: 11
+head:
+  - tag: title
+    content: "How to fix \"Property 'type' is missing\" error?"
 ---
 
 TypeScript reports this error when a chart component requires the `type` prop and does not get it:

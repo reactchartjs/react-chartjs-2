@@ -48,3 +48,5 @@ To turn plugins on or off, give the chart a `key` that changes with them. React 
 ```
 
 The `redraw` prop recreates the chart as well, but every time `data` or `options` change, not only when the plugins do.
+
+Some plugins can also be turned off through their options, without a new chart: `ChartDataLabels` hides its labels with `display: false`, see the [data labels example](/examples/data-labels/).

@@ -19,5 +19,6 @@ Answers to the questions that come up most often.
 - [How to fix "... is not a registered scale" error?](/faq/registered-scale/)
 - [How to use react-chartjs-2 with TypeScript?](/faq/typescript/)
 - [How to fix "Cannot find module 'react-chartjs-2'" error?](/faq/esm-only/)
+- [How to fix "Property 'type' is missing" error?](/faq/type-missing/)
 
 Did not find the answer? [Ask a question in GitHub Discussions](https://github.com/reactchartjs/react-chartjs-2/discussions/categories/q-a).

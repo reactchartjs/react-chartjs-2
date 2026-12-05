@@ -26,6 +26,8 @@ interface LineProps {
 The generic type being passed is a `ChartType` that can be one of the following values:
 `'bar'`, `'line'`, `'scatter'`, `'bubble'`, `'pie'`, `'doughnut'`, `'polarArea'` or `'radar'`.
 
+To type all the props of a typed component, such as `<Line>`, use `ComponentProps<typeof Line>`. `ChartProps` are the props of `<Chart>` and require `type`, as [How to fix "Property 'type' is missing" error?](/faq/type-missing/) explains.
+
 ## Options of a custom plugin
 
 Chart.js types `options.plugins` with the `PluginOptionsByType` interface. TypeScript rejects the options of a plugin that the interface does not list, such as `options.plugins.centerText`, with the error "Object literal may only specify known properties".

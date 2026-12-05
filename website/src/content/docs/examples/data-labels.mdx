@@ -1,0 +1,47 @@
+---
+title: "Data Labels"
+description: "Data labels on a React bar chart with react-chartjs-2 and chartjs-plugin-datalabels: register, place and format them. See it live and edit it in StackBlitz."
+sidebar:
+  order: 18
+head:
+  - tag: title
+    content: "React Chart.js Data Labels Example | react-chartjs-2"
+next: false
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import Example from '../../../components/Example.astro'
+
+Example of a bar chart with the value of each bar above it, made with the [`<Bar>`](/components/bar/) component and [chartjs-plugin-datalabels](https://chartjs-plugin-datalabels.netlify.app), a plugin that draws labels on the elements of a Chart.js chart. Install it next to Chart.js:
+
+<Tabs syncKey='pkg'>
+  <TabItem label='pnpm' icon='pnpm'>
+
+  ```bash
+  pnpm add chartjs-plugin-datalabels
+  ```
+
+  </TabItem>
+  <TabItem label='yarn' icon='seti:yarn'>
+
+  ```bash
+  yarn add chartjs-plugin-datalabels
+  ```
+
+  </TabItem>
+  <TabItem label='npm' icon='seti:npm'>
+
+  ```bash
+  npm install --save chartjs-plugin-datalabels
+  ```
+
+  </TabItem>
+</Tabs>
+
+The plugin does not register itself, so a chart shows no labels until it gets the plugin: the example passes it to its chart with the `plugins` prop. `ChartJS.register(ChartDataLabels)` gives the plugin to every chart instead, and then `display: false` in `options.plugins.datalabels` hides the labels of a chart. To show and hide the labels of a chart that is already on the page, change `display` too: a new `plugins` array does not change an existing chart, as [Why doesn't the chart use new plugins?](/faq/plugins/) explains. See [registration](https://chartjs-plugin-datalabels.netlify.app/guide/getting-started.html#registration) in the plugin documentation.
+
+The labels take their options from `options.plugins.datalabels`, and a dataset can override them in its own `datalabels` property. Without options, a label sits in the middle of its bar. Here `anchor: 'end'` and `align: 'end'` put it above the bar, `formatter` turns the value into the text of the label, and `grace: '10%'` on the y scale leaves room for the label of the highest bar. On a [pie chart](/examples/pie-chart/) or a [doughnut chart](/examples/doughnut-chart/), the labels take the same options and sit in the middle of the slices by default. See [positioning](https://chartjs-plugin-datalabels.netlify.app/guide/positioning.html) and [formatting](https://chartjs-plugin-datalabels.netlify.app/guide/formatting.html) in the plugin documentation.
+
+Importing the plugin also adds its options to the types of Chart.js, so TypeScript checks the `datalabels` options of charts and datasets. A plugin of your own needs such types as well, see [Options of a custom plugin](/faq/typescript/#options-of-a-custom-plugin).
+
+<Example sandbox='bar/datalabels' />

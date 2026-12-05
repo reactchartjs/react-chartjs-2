@@ -131,6 +131,40 @@ importers:
     linkDirectory: false
     publishDirectory: package
 
+  sandboxes/bar/datalabels:
+    dependencies:
+      '@faker-js/faker':
+        specifier: ^10.6.0
+        version: 10.6.0
+      chart.js:
+        specifier: ^4.6.2
+        version: 4.6.2
+      chartjs-plugin-datalabels:
+        specifier: ^2.2.0
+        version: 2.2.0(chart.js@4.6.2)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-chartjs-2:
+        specifier: workspace:*
+        version: link:../../..
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.0
+        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(jiti@2.4.2)(terser@5.37.0)(yaml@2.9.1))
+      vite:
+        specifier: ^8.4.0
+        version: 8.4.0(@types/node@26.6.11)(jiti@2.4.2)(terser@5.37.0)(yaml@2.9.1)
+
   sandboxes/bar/grouped:
     dependencies:
       '@faker-js/faker':
@@ -3536,6 +3570,11 @@ packages:
     resolution: {integrity: sha512-EkAed6/ycXD/7n0ShrlT1T2Hm3acnbFhgkIEJLa0X+M6S16x0zwj1Fv4suv/2bwayCT3jGPdAtI9uLcAMToaQQ==}
     peerDependencies:
       chart.js: '>=4.0.0'
+
+  chartjs-plugin-datalabels@2.2.0:
+    resolution: {integrity: sha512-14ZU30lH7n89oq+A4bWaJPnAG8a7ZTk7dKf48YAzMvJjQtjrgg5Dpk9f+LbjCF6bpx3RAGTeL13IXpKQYyRvlw==}
+    peerDependencies:
+      chart.js: '>=3.0.0'
 
   chartjs-plugin-zoom@3.0.2:
     resolution: {integrity: sha512-8/XCJR8zqQYm+Mqszebf0f+/iO2Y9ueuG1WysAVax7zJrkyz9cyRxnm2U0UwQF7mwqGw/+T7DdHCQYdTuXoy4Q==}
@@ -8860,6 +8899,10 @@ snapshots:
       date-fns: 4.4.0
 
   chartjs-plugin-annotation@3.1.0(chart.js@4.6.2):
+    dependencies:
+      chart.js: 4.6.2
+
+  chartjs-plugin-datalabels@2.2.0(chart.js@4.6.2):
     dependencies:
       chart.js: 4.6.2
 

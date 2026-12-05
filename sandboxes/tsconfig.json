@@ -1,5 +1,10 @@
 {
   "extends": "../tsconfig.json",
+  "compilerOptions": {
+    /* The sandboxes are Vite apps */
+    "module": "ESNext",
+    "moduleResolution": "bundler"
+  },
   "include": ["."],
   "exclude": ["**/node_modules", "**/dist"]
 }

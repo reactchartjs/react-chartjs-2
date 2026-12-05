@@ -1,6 +1,8 @@
 ---
 title: "Migration to v4"
 description: "Migrate to react-chartjs-2 v4 for Chart.js v3: new exports, tree-shaking, gradients without a data function and helpers for click events."
+sidebar:
+  order: 3
 ---
 
 With v4, this library introduces a number of breaking changes. In order to improve performance, offer new features, and improve maintainability, it was necessary to break backwards compatibility, but we aimed to do so only when worth the benefit.

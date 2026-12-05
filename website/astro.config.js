@@ -118,80 +118,40 @@ export default defineConfig({
           label: 'Getting Started',
           items: [
             {
+              // The home page is the quickstart, outside of the directories
               label: 'Quickstart',
               link: '/'
             },
-            'docs/migration-to-v6',
-            'docs/migration-to-v5',
-            'docs/migration-to-v4',
-            'docs/working-with-datasets',
-            'docs/working-with-events',
-            'docs/chartjs-v3',
-            'docs/chartjs-v2'
+            {
+              autogenerate: {
+                directory: 'docs'
+              }
+            }
           ]
         },
         {
           label: 'Components',
-          items: [
-            {
-              label: 'Overview',
-              link: '/components/'
-            },
-            'components/chart',
-            'components/bar',
-            'components/line',
-            'components/pie',
-            'components/doughnut',
-            'components/polar-area',
-            'components/radar',
-            'components/scatter',
-            'components/bubble'
-          ]
+          items: [{
+            autogenerate: {
+              directory: 'components'
+            }
+          }]
         },
         {
           label: 'Examples',
-          items: [
-            {
-              label: 'Overview',
-              link: '/examples/'
-            },
-            'examples/vertical-bar-chart',
-            'examples/horizontal-bar-chart',
-            'examples/stacked-bar-chart',
-            'examples/grouped-bar-chart',
-            'examples/area-chart',
-            'examples/line-chart',
-            'examples/multiaxis-line-chart',
-            'examples/pie-chart',
-            'examples/doughnut-chart',
-            'examples/polar-area-chart',
-            'examples/radar-chart',
-            'examples/scatter-chart',
-            'examples/bubble-chart',
-            'examples/multitype-chart',
-            'examples/chart-events',
-            'examples/chart-ref',
-            'examples/gradient-chart'
-          ]
+          items: [{
+            autogenerate: {
+              directory: 'examples'
+            }
+          }]
         },
         {
           label: 'FAQ',
-          items: [
-            {
-              label: 'Overview',
-              link: '/faq/'
-            },
-            'faq/maintain-aspect-ratio',
-            'faq/chartjs-instance',
-            'faq/canvas-context',
-            'faq/plugins',
-            'faq/why-two',
-            'faq/fill-property',
-            'faq/registered-element',
-            'faq/registered-scale',
-            'faq/typescript',
-            'faq/esm-only'
-          ]
+          items: [{
+            autogenerate: {
+              directory: 'faq'
+            }
+          }]
         }
       ],
       customCss: ['./src/styles/global.css']

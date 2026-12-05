@@ -1,6 +1,9 @@
 ---
 title: "Components"
 description: "react-chartjs-2 has a Chart component for any Chart.js chart and typed components for bar, line, pie, doughnut, polar area, radar, scatter and bubble charts."
+sidebar:
+  label: "Overview"
+  order: 0
 head:
   - tag: title
     content: "React Chart Components | react-chartjs-2"

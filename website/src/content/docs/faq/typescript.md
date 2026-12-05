@@ -1,6 +1,8 @@
 ---
 title: "How to use react-chartjs-2 with TypeScript?"
 description: "Type the data and options of react-chartjs-2 charts with ChartData, ChartOptions and other types of Chart.js."
+sidebar:
+  order: 9
 ---
 
 TypeScript has extremely robust type inference capabilities and most of the time

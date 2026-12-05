@@ -1,6 +1,8 @@
 ---
 title: "Why doesn't the chart use new plugins?"
 description: "react-chartjs-2 gives the plugins to Chart.js when it creates the chart: pass changing values through the options of a plugin, or remount the chart with a key to switch plugins."
+sidebar:
+  order: 4
 ---
 
 Chart.js takes the plugins of a chart when it creates the chart, so react-chartjs-2 passes the `plugins` prop only then. A new `plugins` array does not change a chart that already exists.

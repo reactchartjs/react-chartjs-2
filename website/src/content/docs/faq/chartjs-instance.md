@@ -1,6 +1,8 @@
 ---
 title: "How to access the Chart.js instance?"
 description: "Get the Chart.js instance behind a react-chartjs-2 component with a ref, to call Chart.js methods on it."
+sidebar:
+  order: 2
 ---
 
 The Chart.js instance can be accessed by placing a ref to the element as:

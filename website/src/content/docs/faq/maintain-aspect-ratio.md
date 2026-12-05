@@ -1,6 +1,8 @@
 ---
 title: "Why doesn't the chart maintain its width/height?"
 description: "Size a react-chartjs-2 chart with a container of its own and maintainAspectRatio set to false, or give it a fixed size with responsive set to false."
+sidebar:
+  order: 1
 prev: FAQ
 ---
 

@@ -1,6 +1,8 @@
 ---
 title: "How to fix \"Cannot find module 'react-chartjs-2'\" error?"
 description: "Fix the \"Cannot find module 'react-chartjs-2'\" error: react-chartjs-2 v6 is ESM only, so load it as an ES module or stay on v5."
+sidebar:
+  order: 10
 ---
 
 Since v6, react-chartjs-2 is an ESM-only package, and the error means that something tries to load it as CommonJS:

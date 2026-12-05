@@ -1,6 +1,8 @@
 ---
 title: "Working with datasets"
 description: "Keep the datasets of a react-chartjs-2 chart from merging on updates: give each dataset a label, or a key of your own with the datasetIdKey prop."
+sidebar:
+  order: 4
 ---
 
 You will find that any event which causes the chart to re-render, such as hover tooltips, etc., will cause the first dataset to be copied over to other datasets, causing your lines and bars to merge together.

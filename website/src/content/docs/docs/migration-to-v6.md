@@ -1,6 +1,8 @@
 ---
 title: "Migration to v6"
 description: "react-chartjs-2 migration guide to v6: the package is ESM only, the components and their props are the same."
+sidebar:
+  order: 1
 ---
 
 v6 ships only the ES module build: the CommonJS build is gone. The components, their props and the event helpers did not change.

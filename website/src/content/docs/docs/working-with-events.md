@@ -1,6 +1,8 @@
 ---
 title: "Working with events"
 description: "Get the dataset or the elements under a click on a react-chartjs-2 chart with the getDatasetAtEvent, getElementAtEvent and getElementsAtEvent helpers."
+sidebar:
+  order: 5
 ---
 
 There are three helper methods to get data from click event.

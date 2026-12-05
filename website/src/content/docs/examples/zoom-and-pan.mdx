@@ -1,0 +1,47 @@
+---
+title: "Zoom and Pan"
+description: "Zoom and pan a React chart with react-chartjs-2 and chartjs-plugin-zoom: wheel, pinch, drag and a reset button. See it live and edit it in StackBlitz."
+sidebar:
+  order: 22
+head:
+  - tag: title
+    content: "React Chart.js Zoom and Pan Example | react-chartjs-2"
+next: false
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import Example from '../../../components/Example.astro'
+
+Example of a line chart that zooms and pans, made with the [`<Line>`](/components/line/) component and [chartjs-plugin-zoom](https://www.chartjs.org/chartjs-plugin-zoom/). Install the plugin next to Chart.js:
+
+<Tabs syncKey='pkg'>
+  <TabItem label='pnpm' icon='pnpm'>
+
+  ```bash
+  pnpm add chartjs-plugin-zoom
+  ```
+
+  </TabItem>
+  <TabItem label='yarn' icon='seti:yarn'>
+
+  ```bash
+  yarn add chartjs-plugin-zoom
+  ```
+
+  </TabItem>
+  <TabItem label='npm' icon='seti:npm'>
+
+  ```bash
+  npm install --save chartjs-plugin-zoom
+  ```
+
+  </TabItem>
+</Tabs>
+
+The plugin does not register itself: the example registers it with `ChartJS.register`, along with the parts of Chart.js, so every chart gets it. Its options are in `options.plugins.zoom`: `pan` moves the chart with a drag of the mouse or a finger, `zoom` zooms it with the wheel and a pinch, and `limits` with `'original'` keeps both within the data. Both work only along the x axis here, with `mode: 'x'`: the plugin then leaves vertical swipes to the page, so a phone can still scroll past the chart. The wheel zooms only with Ctrl held, set by `modifierKey: 'ctrl'`, and scrolls the page otherwise. See [options](https://www.chartjs.org/chartjs-plugin-zoom/latest/guide/options.html) in the plugin documentation.
+
+The plugin adds methods to the Chart.js instance, such as `resetZoom`, `zoom` and `getZoomLevel`. The `ref` of the chart gets the instance, so the button calls `chartRef.current?.resetZoom()`. Importing the plugin also adds its types: TypeScript knows `options.plugins.zoom` and the new methods.
+
+Versions of the plugin before 3 load Hammer.js, which reads `window` as soon as it is imported, so they fail on the server, for example in [Next.js](/docs/nextjs/), with `ReferenceError: window is not defined`. Version 3 handles gestures with Pointer Events, without Hammer.js, and imports on the server.
+
+<Example sandbox='line/zoom' />

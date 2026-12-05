@@ -33,3 +33,4 @@ Every example is a small React app: see it running, read its code, or open it in
 - [Time Scale](/examples/time-scale/)
 - [Custom Tooltip](/examples/custom-tooltip/)
 - [Custom Legend](/examples/custom-legend/)
+- [Zoom and Pan](/examples/zoom-and-pan/)

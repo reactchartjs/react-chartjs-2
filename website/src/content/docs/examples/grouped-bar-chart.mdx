@@ -10,6 +10,6 @@ head:
 
 import Example from '../../../components/Example.astro'
 
-Example of grouped bar chart with the [`<Bar>`](/components/bar/) component.
+Example of a grouped bar chart with the [`<Bar>`](/components/bar/) component: two stacks of bars side by side for each label. Both scales are stacked, as in the [stacked bar chart](/examples/stacked-bar-chart/), and the `stack` property of a dataset picks its stack: the first two datasets share `'Stack 0'`, and the third one stands next to them in `'Stack 1'`. The `interaction` option with `mode: 'index'` shows the values of all datasets of a label in one tooltip. See the [dataset properties](https://www.chartjs.org/docs/latest/charts/bar.html#dataset-properties) of bar charts and the [interaction modes](https://www.chartjs.org/docs/latest/configuration/interactions.html#index) in the Chart.js documentation.
 
 <Example sandbox='bar/grouped' />

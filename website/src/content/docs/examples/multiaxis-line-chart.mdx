@@ -10,6 +10,6 @@ head:
 
 import Example from '../../../components/Example.astro'
 
-Example of multiaxis line chart with the [`<Line>`](/components/line/) component.
+Example of a line chart with two y axes with the [`<Line>`](/components/line/) component. The `scales` option sets up two linear axes, `y` on the left and `y1` on the right, and the `yAxisID` of each dataset picks its axis, so datasets with different ranges each get a scale of their own. `grid.drawOnChartArea: false` keeps the grid lines of the right axis out of the chart area. See [axis position](https://www.chartjs.org/docs/latest/axes/cartesian/#axis-position) in the Chart.js documentation.
 
 <Example sandbox='line/multiaxis' />

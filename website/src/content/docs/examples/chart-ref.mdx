@@ -11,6 +11,6 @@ head:
 
 import Example from '../../../components/Example.astro'
 
-Example of getting ref with the [`<Chart>`](/components/chart/) component.
+Example of using the Chart.js instance of a chart with the [`<Chart>`](/components/chart/) component. The `ref` of a react-chartjs-2 component gets the Chart.js chart, not the `<canvas>`, so an effect can call the [API of Chart.js](https://www.chartjs.org/docs/latest/developers/api.html): the example shows the tooltip of the third label with `tooltip.setActiveElements` and redraws the chart with `chart.update()`. See also [How to access the Chart.js instance?](/faq/chartjs-instance/).
 
 <Example sandbox='chart/ref' />

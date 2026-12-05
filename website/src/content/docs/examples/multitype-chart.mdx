@@ -10,6 +10,6 @@ head:
 
 import Example from '../../../components/Example.astro'
 
-Example of multitype chart with the [`<Chart>`](/components/chart/) component.
+Example of a chart with bars and a line with the [`<Chart>`](/components/chart/) component. Each dataset sets its own `type`, and the `type` prop of `<Chart>` is the type of the chart and of the datasets without one. Typed components such as `<Bar>` register their controller themselves, but `<Chart>` does not, so the example registers `BarController` and `LineController` with the elements and scales. See [mixed chart types](https://www.chartjs.org/docs/latest/charts/mixed.html) in the Chart.js documentation.
 
 <Example sandbox='chart/multitype' />

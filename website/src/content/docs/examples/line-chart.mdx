@@ -10,6 +10,6 @@ head:
 
 import Example from '../../../components/Example.astro'
 
-Example of line chart with the [`<Line>`](/components/line/) component.
+Example of a line chart with the [`<Line>`](/components/line/) component: two datasets by month, each with its own `borderColor`. A line chart needs the line and point elements and the category and linear scales, so the example registers them with `ChartJS.register`. A filled line is an [area chart](/examples/area-chart/), and datasets with different ranges can get axes of their own, as in the [multiaxis line chart](/examples/multiaxis-line-chart/). The options of lines and points are in [the line chart documentation](https://www.chartjs.org/docs/latest/charts/line.html) of Chart.js.
 
 <Example sandbox='line/default' />

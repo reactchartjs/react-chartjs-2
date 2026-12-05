@@ -10,6 +10,6 @@ head:
 
 import Example from '../../../components/Example.astro'
 
-Example of area chart with the [`<Line>`](/components/line/) component.
+Example of an area chart with the [`<Line>`](/components/line/) component. An area chart is a line chart with `fill: true` in a dataset: the area between the line and zero gets the `backgroundColor` of the dataset. The `Filler` plugin of Chart.js draws the fill, so the example registers it. Without it, the chart shows only the line, as [Why is a background fill not working?](/faq/fill-property/) explains. Other ways to fill are in [area charts](https://www.chartjs.org/docs/latest/charts/area.html) in the Chart.js documentation.
 
 <Example sandbox='line/area' />

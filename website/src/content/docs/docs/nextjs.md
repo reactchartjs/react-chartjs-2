@@ -75,7 +75,7 @@ export default async function Page() {
 }
 ```
 
-The page is still rendered on the server: its HTML has an empty `<canvas>`, and Chart.js draws the chart in the browser. So the chart needs no `next/dynamic` with `ssr: false`.
+The page is still rendered on the server: its HTML has an empty `<canvas>`, and Chart.js draws the chart in the browser. So the chart needs no `next/dynamic` with `ssr: false`. Neither do plugins, unless they read `window` as soon as they are imported, as chartjs-plugin-zoom did before version 3: see [Zoom and Pan](/examples/zoom-and-pan/).
 
 ### Register Chart.js in the client component
 

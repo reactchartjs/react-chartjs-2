@@ -11,7 +11,7 @@ v6 ships only the ES module build: the CommonJS build is gone. The components, t
 
 The package has a single entry, `dist/index.js`, which is an ES module. How your project loads it depends on the tool:
 
-- **Bundlers** (Vite, webpack 5, Rollup, esbuild, Parcel) and frameworks built on them, such as Next.js, import ES modules as they are: nothing to change.
+- **Bundlers** (Vite, webpack 5, Rollup, esbuild, Parcel) and frameworks built on them, such as [Next.js](/docs/nextjs/), import ES modules as they are: nothing to change.
 - **Node.js** 20.19, 22.12 and later can `require()` an ES module, so server-side rendering from CommonJS keeps working there. Older Node.js versions need your code to be ESM, `"type": "module"` in `package.json`, or a dynamic `import()`.
 - **Jest** runs tests as CommonJS: either let it transform the package,
 

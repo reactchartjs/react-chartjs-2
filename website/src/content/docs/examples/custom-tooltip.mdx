@@ -1,0 +1,26 @@
+---
+title: "Custom Tooltip"
+description: "A custom HTML tooltip in React with react-chartjs-2: the external callback of the Chart.js tooltip and React state. See it live and edit it in StackBlitz."
+sidebar:
+  order: 20
+head:
+  - tag: title
+    content: "React Chart.js Custom Tooltip Example | react-chartjs-2"
+next: false
+---
+
+import Example from '../../../components/Example.astro'
+
+Example of a line chart with a tooltip in HTML, made with the [`<Line>`](/components/line/) component. Chart.js draws its tooltip on the canvas, and the tooltip looks only as its options allow. With `enabled: false` in `options.plugins.tooltip`, Chart.js stops drawing it, but still calls the `external` function whenever the tooltip changes. The function gets the tooltip model: `opacity` is `0` when the tooltip hides, `caretX` and `caretY` are where the tooltip points to on the canvas, `title` and `dataPoints` hold its content, and `labelColors` the colors of the datasets.
+
+The example keeps this data in React state and renders the tooltip as an element over the canvas: a container with `position: relative` holds the chart and the tooltip. The tooltip has `pointerEvents: 'none'`: under the pointer, it would take the pointer off the canvas, and Chart.js would hide it. The `interaction` option with `mode: 'index'` shows the values of both datasets for the label nearest to the pointer, as in the [grouped bar chart](/examples/grouped-bar-chart/).
+
+The options are created once, with `useMemo`. react-chartjs-2 updates the chart when it gets a new `options` object, and after an update Chart.js calls `external` again while the pointer is on the chart. Options created on every render would make a loop: `external` sets the state, the new render gives the chart new options, and the update calls `external` again. In development, React reports this loop with an error:
+
+```text wrap
+Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.
+```
+
+See [external (custom) tooltips](https://www.chartjs.org/docs/latest/configuration/tooltip.html#external-custom-tooltips) and the [tooltip model](https://www.chartjs.org/docs/latest/configuration/tooltip.html#tooltip-model) in the Chart.js documentation.
+
+<Example sandbox='line/tooltip' />

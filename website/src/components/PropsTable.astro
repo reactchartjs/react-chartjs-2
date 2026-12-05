@@ -47,7 +47,9 @@ function formatType(type: string) {
   return type
     .replace(/ \| undefined$/, '')
     .replace(/ChartJSOrUndefined<([^>]+)>/, 'Chart<$1>')
-    .replace(/^_DeepPartialObject<CoreChartOptions<([^>]+)>[\s\S]*$/, 'ChartOptions<$1>')
+    // A typed component gets `_DeepPartialObject<CoreChartOptions<'line'> & ...>`,
+    // the generic <Chart> a union of `CoreChartOptions<TType> & ...` with `_DeepPartialObject<...>`
+    .replace(/^(?=[\s\S]*_DeepPartialObject<)[\s\S]*?CoreChartOptions<([^>]+)>[\s\S]*$/, 'ChartOptions<$1>')
 }
 
 const props = Object.values(doc.props).map(({

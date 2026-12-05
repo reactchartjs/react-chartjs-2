@@ -4,6 +4,9 @@ description: "Answers to frequent questions about react-chartjs-2: the size of a
 sidebar:
   label: "Overview"
   order: 0
+head:
+  - tag: title
+    content: "React Chart.js FAQ and Common Errors | react-chartjs-2"
 prev: false
 ---
 

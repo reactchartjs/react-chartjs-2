@@ -3,6 +3,9 @@ title: "How to fix \"... is not a registered scale\" error?"
 description: "Fix the \"... is not a registered scale\" error of Chart.js: register the scales your chart uses, such as CategoryScale."
 sidebar:
   order: 8
+head:
+  - tag: title
+    content: "How to fix \"... is not a registered scale\" error?"
 ---
 
 As you can see in [migration to v4 guide](/docs/migration-to-v4#tree-shaking):

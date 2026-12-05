@@ -3,6 +3,9 @@ title: "How to fix \"... is not a registered element\" error?"
 description: "Fix the \"... is not a registered element\" error of Chart.js: register the elements your chart uses, such as ArcElement."
 sidebar:
   order: 7
+head:
+  - tag: title
+    content: "How to fix \"... is not a registered element\" error?"
 ---
 
 As you can see in [migration to v4 guide](/docs/migration-to-v4#tree-shaking):

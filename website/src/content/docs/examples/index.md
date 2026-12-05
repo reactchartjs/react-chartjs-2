@@ -30,3 +30,4 @@ Every example is a small React app: see it running, read its code, or open it in
 - [Chart Ref](/examples/chart-ref/)
 - [Gradient Chart](/examples/gradient-chart/)
 - [Data Labels](/examples/data-labels/)
+- [Time Scale](/examples/time-scale/)

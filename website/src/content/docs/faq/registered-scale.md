@@ -19,4 +19,6 @@ import { CategoryScale, Chart } from "chart.js";
 Chart.register(CategoryScale);
 ```
 
+Besides `TimeScale`, the `time` scale needs a date adapter, as the [time scale example](/examples/time-scale/) shows.
+
 In the App Router of Next.js, the error appears in the browser when a Server Component registers Chart.js: the registration runs only on the server. Register Chart.js in the client component of the chart, as [Using with Next.js](/docs/nextjs/#register-chartjs-in-the-client-component) shows.

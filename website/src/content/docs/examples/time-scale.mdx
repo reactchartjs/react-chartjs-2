@@ -1,0 +1,55 @@
+---
+title: "Time Scale"
+description: "A line chart with dates on the x axis in React with react-chartjs-2: the Chart.js time scale with the date-fns adapter. See it live and edit it in StackBlitz."
+sidebar:
+  order: 19
+head:
+  - tag: title
+    content: "React Chart.js Time Scale Example | react-chartjs-2"
+next: false
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import Example from '../../../components/Example.astro'
+
+Example of a line chart with dates on the x axis, made with the [`<Line>`](/components/line/) component and the time scale of Chart.js. A category scale puts its labels at equal distances, while the time scale places each point at its date: the gaps between the dates stay on the chart, and the scale picks the ticks by itself.
+
+Chart.js does not work with dates by itself: the time scale needs a date library and an adapter for it. The example uses [date-fns](https://date-fns.org) with [chartjs-adapter-date-fns](https://github.com/chartjs/chartjs-adapter-date-fns):
+
+<Tabs syncKey='pkg'>
+  <TabItem label='pnpm' icon='pnpm'>
+
+  ```bash
+  pnpm add chartjs-adapter-date-fns date-fns
+  ```
+
+  </TabItem>
+  <TabItem label='yarn' icon='seti:yarn'>
+
+  ```bash
+  yarn add chartjs-adapter-date-fns date-fns
+  ```
+
+  </TabItem>
+  <TabItem label='npm' icon='seti:npm'>
+
+  ```bash
+  npm install --save chartjs-adapter-date-fns date-fns
+  ```
+
+  </TabItem>
+</Tabs>
+
+Importing `chartjs-adapter-date-fns` once sets the adapter for all charts. Without the adapter, the chart throws this error:
+
+```text wrap
+Uncaught Error: This method is not implemented: Check that a complete date adapter is provided.
+```
+
+The scale itself is `TimeScale`, which the example registers with the other parts of the chart. Without it, Chart.js throws the [`"time" is not a registered scale`](/faq/registered-scale/) error.
+
+The `x` of each point is a date: an ISO string such as `'2025-01-03'`, as in the example, a `Date` or a timestamp. Dates in another format need `time.parser` with a [date-fns format](https://date-fns.org/docs/format), such as `'dd.MM.yyyy'`. The same formats set how the scale shows dates: `time.displayFormats` for the ticks of each unit and `time.tooltipFormat` for the tooltip. `time.unit: 'week'` puts a tick at the start of each week, and a date-fns locale in the `adapters.date.locale` option of the scale translates the dates.
+
+The `timeseries` scale, `TimeSeriesScale`, takes the same options but spaces the points equally, as a category scale does. See [time cartesian axis](https://www.chartjs.org/docs/latest/axes/cartesian/time.html) in the Chart.js documentation.
+
+<Example sandbox='line/time' />

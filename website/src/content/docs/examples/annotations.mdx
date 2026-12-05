@@ -1,0 +1,47 @@
+---
+title: "Annotations"
+description: "A target line and a highlighted range on a React chart with react-chartjs-2 and chartjs-plugin-annotation. See it live and edit it in StackBlitz."
+sidebar:
+  order: 23
+head:
+  - tag: title
+    content: "React Chart.js Annotations Example | react-chartjs-2"
+next: false
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import Example from '../../../components/Example.astro'
+
+Example of a line chart with a target line and a highlighted range, made with the [`<Line>`](/components/line/) component and [chartjs-plugin-annotation](https://www.chartjs.org/chartjs-plugin-annotation/). Install the plugin next to Chart.js:
+
+<Tabs syncKey='pkg'>
+  <TabItem label='pnpm' icon='pnpm'>
+
+  ```bash
+  pnpm add chartjs-plugin-annotation
+  ```
+
+  </TabItem>
+  <TabItem label='yarn' icon='seti:yarn'>
+
+  ```bash
+  yarn add chartjs-plugin-annotation
+  ```
+
+  </TabItem>
+  <TabItem label='npm' icon='seti:npm'>
+
+  ```bash
+  npm install --save chartjs-plugin-annotation
+  ```
+
+  </TabItem>
+</Tabs>
+
+The plugin does not register itself, so the example registers it with `ChartJS.register`. The annotations go into `options.plugins.annotation.annotations`, an object with an annotation under each key, and the `type` of an annotation picks its kind: `line`, `box`, `label`, `point`, `ellipse` or `polygon`. Coordinates are in the units of the scales: `yMin: 800` and `yMax: 800` put the target line at 800 on the y axis, and `xMin: 'June'` with `xMax: 'August'` place the box by the labels of the x axis. A coordinate left out stretches the annotation to the edge of the chart, so the line goes across the chart and the box is as high as it is. An annotation outside the data also extends the scales, unless its `adjustScaleRange` is `false`.
+
+Each annotation can have a `label`, shown with `display: true`: the target line has one at its end, and the box at its top. See [line](https://www.chartjs.org/chartjs-plugin-annotation/latest/guide/types/line.html) and [box](https://www.chartjs.org/chartjs-plugin-annotation/latest/guide/types/box.html) annotations in the plugin documentation.
+
+Importing the plugin adds its options to the types of Chart.js, and TypeScript tells the kinds of annotations apart by `type`. In options declared outside of a component, as in the example, `'line' as const` keeps the type from widening to `string`. Without it, TypeScript rejects the options with an error that ends with `Type 'string' is not assignable to type '"line"'`.
+
+<Example sandbox='line/annotation' />

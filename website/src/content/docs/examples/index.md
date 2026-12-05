@@ -34,3 +34,4 @@ Every example is a small React app: see it running, read its code, or open it in
 - [Custom Tooltip](/examples/custom-tooltip/)
 - [Custom Legend](/examples/custom-legend/)
 - [Zoom and Pan](/examples/zoom-and-pan/)
+- [Annotations](/examples/annotations/)

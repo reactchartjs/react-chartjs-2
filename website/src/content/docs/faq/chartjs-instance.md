@@ -24,3 +24,5 @@ function App() {
 ```
 
 [See sandbox with working example](/examples/chart-ref).
+
+The [custom legend](/examples/custom-legend/) example calls methods of the instance to hide and show slices.

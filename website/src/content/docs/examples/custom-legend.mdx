@@ -1,0 +1,20 @@
+---
+title: "Custom Legend"
+description: "A custom HTML legend for a React pie chart with react-chartjs-2 that hides slices through the Chart.js instance. See it live and edit it in StackBlitz."
+sidebar:
+  order: 21
+head:
+  - tag: title
+    content: "React Chart.js Custom Legend Example | react-chartjs-2"
+next: false
+---
+
+import Example from '../../../components/Example.astro'
+
+Example of a pie chart with a legend in HTML, made with the [`<Pie>`](/components/pie/) component and the data of the [pie chart](/examples/pie-chart/) example. The legend of Chart.js is a plugin that draws on the canvas. The example does not register it, so Chart.js draws no legend, and React renders a list next to the chart instead: a list can show anything, here the number of votes for each color. With the `Legend` plugin registered, `plugins.legend.display: false` turns its legend off.
+
+A click on an item hides or shows its slice. The `ref` of the chart gets the Chart.js instance, as [How to access the Chart.js instance?](/faq/chartjs-instance/) explains, and `toggleDataVisibility` changes the visibility of the slice, which Chart.js applies on `chart.update()`. The legend keeps the visibility in React state, read back from the chart with `getDataVisibility`, and crosses out the hidden items. A legend of datasets, for a line or a bar chart, does the same with `setDatasetVisibility` and `isDatasetVisible`.
+
+The items are buttons with `aria-pressed`, so the legend also works from the keyboard and with screen readers, unlike a legend drawn on the canvas. See the [HTML legend sample](https://www.chartjs.org/docs/latest/samples/legend/html.html) and the [API](https://www.chartjs.org/docs/latest/developers/api.html#toggledatavisibility-index) of Chart.js.
+
+<Example sandbox='pie/legend' />

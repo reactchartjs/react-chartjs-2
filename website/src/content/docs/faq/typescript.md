@@ -58,3 +58,5 @@ const centerText: Plugin<'doughnut', { text?: string }> = {
 ```
 
 The whole plugin is in [Why doesn't the chart use new plugins?](/faq/plugins/), and the typings of plugins are in [the Chart.js documentation](https://www.chartjs.org/docs/latest/developers/plugins.html#typescript-typings).
+
+Plugins that ship their own types, such as chartjs-plugin-annotation, extend `PluginOptionsByType` themselves: importing the plugin is enough, as in the [annotations example](/examples/annotations/).

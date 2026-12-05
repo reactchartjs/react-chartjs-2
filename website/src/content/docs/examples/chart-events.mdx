@@ -10,6 +10,6 @@ head:
 
 import Example from '../../../components/Example.astro'
 
-Example of events with the [`<Chart>`](/components/chart/) component.
+Example of handling clicks on a chart with the [`<Chart>`](/components/chart/) component. The `onClick` prop goes to the `<canvas>` and gets a React mouse event. The `getDatasetAtEvent`, `getElementAtEvent` and `getElementsAtEvent` helpers of react-chartjs-2 take the chart from a ref and this event, and return the dataset and the elements under the pointer; the example logs them to the console. The helpers are described in [Working with events](/docs/working-with-events/).
 
 <Example sandbox='chart/events' />

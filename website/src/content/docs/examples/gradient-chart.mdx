@@ -11,6 +11,6 @@ next: false
 
 import Example from '../../../components/Example.astro'
 
-Example of creating gradient chart with the [`<Chart>`](/components/chart/) component.
+Example of a line chart with gradient lines with the [`<Chart>`](/components/chart/) component. A canvas gradient needs the drawing context and the size of the chart area, which exist only once the chart is created. So the example first renders the chart with empty data, then in an effect takes `chart.ctx` and `chart.chartArea` from the ref, creates a gradient for each dataset and sets the data with the gradients as `borderColor`. See also [How to access the canvas context?](/faq/canvas-context/) and the [linear gradient sample](https://www.chartjs.org/docs/latest/samples/advanced/linear-gradient.html) of Chart.js.
 
 <Example sandbox='chart/canvas' />

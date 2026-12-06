@@ -9,7 +9,7 @@ function keepName(text: string) {
   return text.replaceAll('react-chartjs-2', 'react\u2060-\u2060chartjs\u2060-\u20602')
 }
 
-// The image that social networks and chats show for a link to a page, at /og/<page id>.png
+// The image that social networks and chats show for a link to a page, at /og/<page id>.jpg
 export const { getStaticPaths, GET } = await OGImageRoute({
   pages: Object.fromEntries(pages.map(({ id, data }) => [id, data])),
   // The route has the extension, so `trailingSlash` does not apply to it
@@ -43,6 +43,8 @@ export const { getStaticPaths, GET } = await OGImageRoute({
         families: ['Inter']
       }
     },
-    fonts: [`${font}-700-normal.woff2`, `${font}-400-normal.woff2`]
+    fonts: [`${font}-700-normal.woff2`, `${font}-400-normal.woff2`],
+    format: 'JPEG',
+    quality: 90
   })
 })

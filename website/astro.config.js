@@ -76,6 +76,56 @@ export default defineConfig({
             content: 'JbpBLn9A_qAr4OqSunPoFWeahyME9dMplBMUsaOK_I4'
           }
         },
+        {
+          // The image of the home page, for the pages without their own, such as 404
+          tag: 'meta',
+          attrs: {
+            property: 'og:image',
+            content: 'https://react-chartjs-2.js.org/og/index.jpg'
+          }
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:width',
+            content: '1200'
+          }
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:height',
+            content: '630'
+          }
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:type',
+            content: 'image/jpeg'
+          }
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:alt',
+            content: 'react-chartjs-2: React components for Chart.js'
+          }
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'twitter:image',
+            content: 'https://react-chartjs-2.js.org/og/index.jpg'
+          }
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'twitter:image:alt',
+            content: 'react-chartjs-2: React components for Chart.js'
+          }
+        },
         isProduction && {
           tag: 'script',
           attrs: {
@@ -106,6 +156,7 @@ export default defineConfig({
         PageSidebar: './src/components/PageSidebar.astro',
         Footer: './src/components/Footer.astro'
       },
+      // Social cards of the pages: full titles and their own images in place of the site-wide one above
       routeMiddleware: './src/route-data.ts',
       plugins: [
         llmsTxt({

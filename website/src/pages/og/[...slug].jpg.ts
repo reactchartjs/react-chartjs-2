@@ -1,22 +1,32 @@
 import { getCollection } from 'astro:content'
 import { OGImageRoute } from 'astro-og-canvas'
+import { hasOgImage } from '../../og-image.ts'
 
-const font = './node_modules/@fontsource/inter/files/inter-latin'
-const pages = await getCollection('docs')
+const fonts = './node_modules/@fontsource'
+const entries = await getCollection('docs', hasOgImage)
 
 // Word joiners keep the name of the package on one line: Inter has no non-breaking hyphen
 function keepName(text: string) {
-  return text.replaceAll('react-chartjs-2', 'react\u2060-\u2060chartjs\u2060-\u20602')
+  return text.replaceAll('react-chartjs-2', 'react⁠-⁠chartjs⁠-⁠2')
 }
 
 // The image that social networks and chats show for a link to a page, at /og/<page id>.jpg
-export const { getStaticPaths, GET } = await OGImageRoute({
-  pages: Object.fromEntries(pages.map(({ id, data }) => [id, data])),
+export const {
+  getStaticPaths,
+  GET
+} = await OGImageRoute({
+  pages: Object.fromEntries(entries.map(({ id, data }) => [
+    id,
+    {
+      title: keepName(data.title),
+      description: keepName(data.description ?? '')
+    }
+  ])),
   // The route has the extension, so `trailingSlash` does not apply to it
   getSlug: id => id,
-  getImageOptions: (_id, { title, description = '' }) => ({
-    title: keepName(title),
-    description: keepName(description),
+  getImageOptions: (_id, { title, description }) => ({
+    title,
+    description,
     // CanvasKit draws no SVG, so this is src/assets/logo.svg at the size the image shows it
     logo: {
       path: './src/assets/og-logo.png'
@@ -43,7 +53,10 @@ export const { getStaticPaths, GET } = await OGImageRoute({
         families: ['Inter']
       }
     },
-    fonts: [`${font}-700-normal.woff2`, `${font}-400-normal.woff2`],
+    fonts: [
+      `${fonts}/inter/files/inter-latin-700-normal.woff2`,
+      `${fonts}/inter/files/inter-latin-400-normal.woff2`
+    ],
     format: 'JPEG',
     quality: 90
   })

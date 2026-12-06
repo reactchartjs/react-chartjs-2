@@ -1,43 +1,34 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data'
+import {
+  getOgImagePath,
+  getOgTitle,
+  hasOgImage
+} from './og-image.ts'
 
+/**
+ * Gives social cards the full title of a page and its own image in place of
+ * the site-wide one from the config, and search engines the name of the site.
+ */
 export const onRequest = defineRouteMiddleware(({ locals, site }) => {
-  const {
-    id,
-    entry,
-    head
-  } = locals.starlightRoute
+  const route = locals.starlightRoute
+  const title = getOgTitle(route.entry)
+  // Starlight takes og:title from the short heading of the page
+  const contents = new Map([['og:title', title]])
 
-  // The 404 page of Starlight is not in the collection, so src/pages/og has no image for it
-  if (id === '404') {
-    return
+  if (hasOgImage(route.entry)) {
+    const image = new URL(getOgImagePath(route.entry), site).href
+
+    contents.set('og:image', image)
+    contents.set('og:image:alt', title)
+    contents.set('twitter:image', image)
+    contents.set('twitter:image:alt', title)
   }
 
-  // Starlight takes og:title from the short title of the page, such as "Line",
-  // so a page that sets its <title> in the frontmatter gives social cards the same title
-  const title = entry.data.head.find(({ tag }) => tag === 'title')?.content
-  const ogTitle = head.find(({ tag, attrs }) => tag === 'meta' && attrs?.property === 'og:title')
-
-  if (title && ogTitle) {
-    ogTitle.attrs = {
-      ...ogTitle.attrs,
-      content: title
-    }
-  }
-
-  // The home page has the id `index` in the collection
-  const image = new URL(`/og/${id || 'index'}.jpg`, site).href
-
-  head.push({
-    tag: 'meta',
-    attrs: {
-      property: 'og:image',
-      content: image
-    }
-  })
-
-  // Google takes the site name for search results from WebSite structured data on the home page
-  if (!id) {
-    head.push({
+  // The home page has an empty id
+  if (!route.id) {
+    contents.set('og:type', 'website')
+    // Google takes the site name for search results from WebSite structured data on the home page
+    route.head.push({
       tag: 'script',
       attrs: {
         type: 'application/ld+json'
@@ -45,9 +36,25 @@ export const onRequest = defineRouteMiddleware(({ locals, site }) => {
       content: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'react-chartjs-2',
+        name: route.siteTitle,
         url: new URL('/', site).href
       })
     })
   }
+
+  // The config tags may be shared between pages, so they are replaced, not changed
+  route.head = route.head.map((tag) => {
+    const name = tag.attrs?.['property'] ?? tag.attrs?.['name']
+    const content = typeof name === 'string' && contents.get(name)
+
+    return content
+      ? {
+        ...tag,
+        attrs: {
+          ...tag.attrs,
+          content
+        }
+      }
+      : tag
+  })
 })

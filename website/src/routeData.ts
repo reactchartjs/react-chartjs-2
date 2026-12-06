@@ -25,7 +25,7 @@ export const onRequest = defineRouteMiddleware(({ locals, site }) => {
   }
 
   // The home page has the id `index` in the collection
-  const image = new URL(`/og/${id || 'index'}.png`, site).href
+  const image = new URL(`/og/${id || 'index'}.jpg`, site).href
 
   head.push({
     tag: 'meta',

@@ -430,6 +430,47 @@ describe('Chart', () => {
     expect(originalChartDestroy).toHaveBeenCalled()
   })
 
+  it('should use the latest data when another update arrives during a redraw', async () => {
+    const bar = (values: number[]) => (
+      <Chart
+        ref={ref}
+        type='bar'
+        data={{
+          datasets: [{
+            data: values
+          }]
+        }}
+        options={options}
+        redraw
+      />
+    )
+    const { rerender } = render(bar([1, 2]))
+
+    rerender(bar([3, 4]))
+    rerender(bar([5, 6]))
+
+    await vi.waitFor(() => expect(chart).toBeTruthy())
+    expect(chart.data.datasets[0].data).toEqual([5, 6])
+  })
+
+  it('should use the latest type when it changes twice before recreation', async () => {
+    const withType = (type: 'bar' | 'line' | 'radar') => (
+      <Chart
+        ref={ref}
+        type={type}
+        data={data}
+        options={options}
+      />
+    )
+    const { rerender } = render(withType('bar'))
+
+    rerender(withType('line'))
+    rerender(withType('radar'))
+
+    await vi.waitFor(() => expect(chart).toBeTruthy())
+    expect(chart.config.type).toBe('radar')
+  })
+
   it('should destroy when unmounted', () => {
     const { unmount } = render(
       <Chart

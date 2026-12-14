@@ -71,6 +71,19 @@ function ChartComponent<
       chartRef.current = null
     }
   }
+  // Props can change again while the canvas is waiting for a new chart.
+  const renderRef = useRef(renderChart)
+
+  useEffect(() => {
+    renderRef.current = renderChart
+  })
+
+  const redrawChart = () => {
+    if (chartRef.current) {
+      destroyChart()
+      setTimeout(() => renderRef.current())
+    }
+  }
 
   useEffect(() => {
     if (!redraw && chartRef.current && options) {
@@ -91,26 +104,14 @@ function ChartComponent<
   }, [redraw, data.datasets])
 
   useEffect(() => {
-    if (!chartRef.current) {
-      return
-    }
-
     if (redraw) {
-      destroyChart()
-      setTimeout(renderChart)
+      redrawChart()
     } else {
-      chartRef.current.update(updateMode)
+      chartRef.current?.update(updateMode)
     }
   }, [redraw, options, data.labels, data.datasets, updateMode])
 
-  useEffect(() => {
-    if (!chartRef.current) {
-      return
-    }
-
-    destroyChart()
-    setTimeout(renderChart)
-  }, [type])
+  useEffect(redrawChart, [type])
 
   useEffect(() => {
     renderChart()

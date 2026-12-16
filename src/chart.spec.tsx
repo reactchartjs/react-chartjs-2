@@ -9,8 +9,10 @@ import {
 import {
   render,
   cleanup,
-  fireEvent
+  fireEvent,
+  waitFor
 } from '@testing-library/react'
+import { createRef } from 'react'
 import 'chart.js/auto'
 import { Chart as ChartJS } from 'chart.js'
 import type { Plugin } from 'chart.js'
@@ -92,6 +94,96 @@ describe('Chart', () => {
 
     expect(chart).toBeTruthy()
     expect(chart instanceof ChartJS).toBe(true)
+  })
+
+  it('should pass the current chart to a replacement forwarded ref', () => {
+    const firstRef = createRef<ChartJS<'bar'>>()
+    const nextRef = vi.fn<(instance: unknown) => void>()
+    const { rerender, unmount } = render(
+      <Chart
+        ref={firstRef}
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+    const instance = firstRef.current
+
+    expect(instance).toBeInstanceOf(ChartJS)
+    rerender(
+      <Chart
+        ref={nextRef}
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+
+    expect(firstRef.current === null).toBe(true)
+    expect(nextRef).toHaveBeenCalledTimes(1)
+    expect(nextRef.mock.lastCall?.[0] === instance).toBe(true)
+
+    unmount()
+    expect(nextRef.mock.lastCall?.[0] === null).toBe(true)
+  })
+
+  it('should clear the forwarded ref when the parent removes it', () => {
+    const firstRef = vi.fn<(instance: unknown) => void>()
+    const view = render(
+      <Chart
+        ref={firstRef}
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+    const canvas = view.container.querySelector('canvas')!
+    const instance = ChartJS.getChart(canvas)
+
+    view.rerender(
+      <Chart
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+
+    expect(firstRef.mock.lastCall?.[0] === null).toBe(true)
+    expect(ChartJS.getChart(canvas) === instance).toBe(true)
+  })
+
+  it.each([true, false])('should use the latest forwarded ref for a pending chart (same render: %s)', async (sameRender) => {
+    const firstRef = vi.fn<(instance: unknown) => void>()
+    const nextRef = vi.fn<(instance: unknown) => void>()
+    const { rerender } = render(
+      <Chart
+        ref={firstRef}
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+
+    rerender(
+      <Chart
+        ref={sameRender ? nextRef : firstRef}
+        data={data}
+        options={options}
+        type='line'
+      />
+    )
+    rerender(
+      <Chart
+        ref={nextRef}
+        data={data}
+        options={options}
+        type='line'
+      />
+    )
+
+    await waitFor(() => expect(nextRef.mock.lastCall?.[0]).toBeInstanceOf(ChartJS))
+    expect(nextRef).toHaveBeenCalledTimes(1)
+    expect(firstRef.mock.lastCall?.[0] === null).toBe(true)
   })
 
   it('should pass props onto chart', () => {

@@ -45,12 +45,15 @@ function ChartComponent<
   } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const chartRef = useRef<ChartJS<TType, TData, TLabel> | null>(null)
+  const activeRef = useRef(ref)
   const renderChart = () => {
-    if (!canvasRef.current) {
+    const canvas = canvasRef.current
+
+    if (!canvas) {
       return
     }
 
-    chartRef.current = new ChartJS(canvasRef.current, {
+    chartRef.current = new ChartJS(canvas, {
       type,
       data: cloneData(data, datasetIdKey),
       options: options && {
@@ -61,10 +64,10 @@ function ChartComponent<
       plugins
     })
 
-    reforwardRef(ref, chartRef.current)
+    reforwardRef(activeRef.current, chartRef.current)
   }
   const destroyChart = () => {
-    reforwardRef(ref, null)
+    reforwardRef(activeRef.current, null)
 
     if (chartRef.current) {
       chartRef.current.destroy()
@@ -111,6 +114,15 @@ function ChartComponent<
     destroyChart()
     setTimeout(renderChart)
   }, [type])
+
+  useEffect(() => {
+    if (chartRef.current) {
+      reforwardRef(activeRef.current, null)
+      reforwardRef(ref, chartRef.current)
+    }
+
+    activeRef.current = ref
+  }, [ref])
 
   useEffect(() => {
     renderChart()

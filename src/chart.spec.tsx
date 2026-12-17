@@ -152,6 +152,64 @@ describe('Chart', () => {
     expect(ChartJS.getChart(canvas) === instance).toBe(true)
   })
 
+  it('should keep the forwarded ref when it moves to a chart rendered earlier', () => {
+    const sharedRef = createRef<ChartJS<'bar'>>()
+    const charts = (active: 'first' | 'second') => (
+      <>
+        <Chart
+          ref={active === 'first' ? sharedRef : null}
+          id='first'
+          data={data}
+          options={options}
+          type='bar'
+        />
+        <Chart
+          ref={active === 'second' ? sharedRef : null}
+          id='second'
+          data={data}
+          options={options}
+          type='bar'
+        />
+      </>
+    )
+    const { rerender } = render(charts('second'))
+
+    expect(sharedRef.current?.canvas.id).toBe('second')
+
+    rerender(charts('first'))
+
+    expect(sharedRef.current?.canvas.id).toBe('first')
+  })
+
+  it('should keep both forwarded refs when two charts swap them', () => {
+    const firstRef = createRef<ChartJS<'bar'>>()
+    const secondRef = createRef<ChartJS<'bar'>>()
+    const charts = (swapped: boolean) => (
+      <>
+        <Chart
+          ref={swapped ? secondRef : firstRef}
+          id='first'
+          data={data}
+          options={options}
+          type='bar'
+        />
+        <Chart
+          ref={swapped ? firstRef : secondRef}
+          id='second'
+          data={data}
+          options={options}
+          type='bar'
+        />
+      </>
+    )
+    const { rerender } = render(charts(false))
+
+    rerender(charts(true))
+
+    expect(firstRef.current?.canvas.id).toBe('second')
+    expect(secondRef.current?.canvas.id).toBe('first')
+  })
+
   it.each([true, false])('should use the latest forwarded ref for a pending chart (same render: %s)', async (sameRender) => {
     const firstRef = vi.fn<(instance: unknown) => void>()
     const nextRef = vi.fn<(instance: unknown) => void>()

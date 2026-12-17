@@ -116,12 +116,17 @@ function ChartComponent<
   }, [type])
 
   useEffect(() => {
+    activeRef.current = ref
+
     if (chartRef.current) {
-      reforwardRef(activeRef.current, null)
       reforwardRef(ref, chartRef.current)
     }
 
-    activeRef.current = ref
+    // Detach in the cleanup: since React 17 it runs before the effects of other charts, which can take the same ref
+    return () => {
+      reforwardRef(activeRef.current, null)
+      activeRef.current = null
+    }
   }, [ref])
 
   useEffect(() => {

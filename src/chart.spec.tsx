@@ -184,27 +184,28 @@ describe('Chart', () => {
       expect(onRef).toHaveBeenCalledTimes(1)
     })
 
-    it('should pass a recreated chart to the ref that changed with the type', async () => {
+    it('should pass a recreated chart to the ref that changed with the type', () => {
       const firstRef = createRef<ChartJS<any>>()
       const nextRef = createRef<ChartJS<any>>()
       const { rerender } = render(chartWithRef(firstRef))
 
       rerender(chartWithRef(nextRef, 'line'))
 
-      await vi.waitFor(() => expect(nextRef.current).toBeInstanceOf(ChartJS))
       expect(firstRef.current).toBe(null)
+      expect(nextRef.current?.config).toHaveProperty('type', 'line')
     })
 
-    it('should pass a recreated chart to the ref that changed before recreation', async () => {
-      const firstRef = createRef<ChartJS<any>>()
-      const nextRef = createRef<ChartJS<any>>()
-      const { rerender } = render(chartWithRef(firstRef))
+    it('should call a callback ref with null and the new chart when the type changes', () => {
+      const callbackRef = vi.fn<(instance: unknown) => void>()
+      const { rerender } = render(chartWithRef(callbackRef))
 
-      rerender(chartWithRef(firstRef, 'line'))
-      rerender(chartWithRef(nextRef, 'line'))
+      rerender(chartWithRef(callbackRef, 'line'))
 
-      await vi.waitFor(() => expect(nextRef.current).toBeInstanceOf(ChartJS))
-      expect(firstRef.current).toBe(null)
+      expect(callbackRef.mock.calls).toEqual([
+        [expect.any(ChartJS)],
+        [null],
+        [expect.any(ChartJS)]
+      ])
     })
   })
 
@@ -583,6 +584,39 @@ describe('Chart', () => {
 
     await vi.waitFor(() => expect(chart).toBeTruthy())
     expect(chart.config.type).toBe('radar')
+  })
+
+  it('should recreate the chart once when the type and the data change with redraw', () => {
+    const callbackRef = vi.fn<(instance: unknown) => void>()
+    const { rerender } = render(
+      <Chart
+        ref={callbackRef}
+        type='bar'
+        data={data}
+        options={options}
+        redraw
+      />
+    )
+
+    rerender(
+      <Chart
+        ref={callbackRef}
+        type='line'
+        data={{
+          datasets: [{
+            data: [3, 4]
+          }]
+        }}
+        options={options}
+        redraw
+      />
+    )
+
+    expect(callbackRef.mock.calls).toEqual([
+      [expect.any(ChartJS)],
+      [null],
+      [expect.any(ChartJS)]
+    ])
   })
 
   it('should destroy when unmounted', () => {

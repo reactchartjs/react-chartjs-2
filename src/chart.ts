@@ -46,11 +46,7 @@ function ChartComponent<
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const chartRef = useRef<ChartJS<TType, TData, TLabel> | null>(null)
   const renderChart = () => {
-    if (!canvasRef.current) {
-      return
-    }
-
-    chartRef.current = new ChartJS(canvasRef.current, {
+    chartRef.current = new ChartJS(canvasRef.current!, {
       type,
       data: cloneData(data, datasetIdKey),
       options: options && {
@@ -60,28 +56,10 @@ function ChartComponent<
       },
       plugins
     })
-
-    reforwardRef(ref, chartRef.current)
   }
   const destroyChart = () => {
-    if (chartRef.current) {
-      chartRef.current.destroy()
-      chartRef.current = null
-    }
-  }
-  // Props can change again while the canvas is waiting for a new chart.
-  const renderRef = useRef(renderChart)
-
-  useEffect(() => {
-    renderRef.current = renderChart
-  })
-
-  const redrawChart = () => {
-    if (chartRef.current) {
-      reforwardRef(ref, null)
-      destroyChart()
-      setTimeout(() => renderRef.current())
-    }
+    chartRef.current?.destroy()
+    chartRef.current = null
   }
 
   useEffect(() => {
@@ -103,29 +81,32 @@ function ChartComponent<
   }, [redraw, data.datasets])
 
   useEffect(() => {
+    if (!chartRef.current) {
+      return
+    }
+
     if (redraw) {
-      redrawChart()
+      reforwardRef(ref, null)
+      destroyChart()
+      renderChart()
+      reforwardRef(ref, chartRef.current)
     } else {
-      chartRef.current?.update(updateMode)
+      chartRef.current.update(updateMode)
     }
   }, [redraw, options, data.labels, data.datasets, updateMode])
-
-  useEffect(redrawChart, [type])
-
-  useEffect(() => {
-    if (chartRef.current) {
-      reforwardRef(ref, chartRef.current)
-    }
-
-    return () => reforwardRef(ref, null)
-    // An inline callback ref is a new function on every render, so one function after another is not a changed ref
-  }, [typeof ref === 'function' || ref])
 
   useEffect(() => {
     renderChart()
 
     return destroyChart
-  }, [])
+  }, [type])
+
+  useEffect(() => {
+    reforwardRef(ref, chartRef.current)
+
+    return () => reforwardRef(ref, null)
+    // An inline callback ref is a new function on every render, so one function after another is not a changed ref
+  }, [type, typeof ref === 'function' || ref])
 
   // createElement instead of JSX: strict ES module resolution, as in Node.js and webpack 5,
   // cannot find `react/jsx-runtime` in React 16 and 17, which have no `exports` field (#1319)

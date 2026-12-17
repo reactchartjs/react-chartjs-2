@@ -45,15 +45,12 @@ function ChartComponent<
   } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const chartRef = useRef<ChartJS<TType, TData, TLabel> | null>(null)
-  const activeRef = useRef(ref)
   const renderChart = () => {
-    const canvas = canvasRef.current
-
-    if (!canvas) {
+    if (!canvasRef.current) {
       return
     }
 
-    chartRef.current = new ChartJS(canvas, {
+    chartRef.current = new ChartJS(canvasRef.current, {
       type,
       data: cloneData(data, datasetIdKey),
       options: options && {
@@ -64,11 +61,9 @@ function ChartComponent<
       plugins
     })
 
-    reforwardRef(activeRef.current, chartRef.current)
+    reforwardRef(ref, chartRef.current)
   }
   const destroyChart = () => {
-    reforwardRef(activeRef.current, null)
-
     if (chartRef.current) {
       chartRef.current.destroy()
       chartRef.current = null
@@ -83,6 +78,7 @@ function ChartComponent<
 
   const redrawChart = () => {
     if (chartRef.current) {
+      reforwardRef(ref, null)
       destroyChart()
       setTimeout(() => renderRef.current())
     }
@@ -121,22 +117,14 @@ function ChartComponent<
       reforwardRef(ref, chartRef.current)
     }
 
-    // Detach in the cleanup: since React 17 it runs before the effects of other charts, which can take the same ref
-    return () => {
-      reforwardRef(activeRef.current, null)
-      activeRef.current = null
-    }
-    // An inline callback ref is a new function on every render: only its latest version is kept, without a call
+    return () => reforwardRef(ref, null)
+    // An inline callback ref is a new function on every render, so one function after another is not a changed ref
   }, [typeof ref === 'function' || ref])
-
-  useEffect(() => {
-    activeRef.current = ref
-  })
 
   useEffect(() => {
     renderChart()
 
-    return () => destroyChart()
+    return destroyChart
   }, [])
 
   // createElement instead of JSX: strict ES module resolution, as in Node.js and webpack 5,

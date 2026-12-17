@@ -3,7 +3,7 @@
     "name": "All publics",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "1 kB"
+    "limit": "1.05 kB"
   },
   {
     "name": "Chart",

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [6.0.1](https://github.com/reactchartjs/react-chartjs-2/compare/v6.0.0...v6.0.1) (2026-12-17)
+
+### Bug Fixes
+
+* keep the forwarded ref in sync with the chart ([#1413](https://github.com/reactchartjs/react-chartjs-2/issues/1413)) ([60af586](https://github.com/reactchartjs/react-chartjs-2/commit/60af58666dda142b0e7c07ab9f8a910f9ea14ad7))
+* use the latest props for pending chart redraws ([#1412](https://github.com/reactchartjs/react-chartjs-2/issues/1412)) ([ad7a88a](https://github.com/reactchartjs/react-chartjs-2/commit/ad7a88a1926907bde9c34f601e78ecafdab82239))
+
 ## [6.0.0](https://github.com/reactchartjs/react-chartjs-2/compare/v5.3.1...v6.0.0) (2026-11-30)
 
 ### ⚠ BREAKING CHANGES

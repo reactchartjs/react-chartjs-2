@@ -11,9 +11,14 @@ import {
   cleanup,
   fireEvent
 } from '@testing-library/react'
+import { createRef } from 'react'
 import 'chart.js/auto'
 import { Chart as ChartJS } from 'chart.js'
 import type { Plugin } from 'chart.js'
+import type {
+  ChartJSOrUndefined,
+  ForwardedRef
+} from './types.js'
 import { Chart } from './chart.js'
 
 describe('Chart', () => {
@@ -92,6 +97,116 @@ describe('Chart', () => {
 
     expect(chart).toBeTruthy()
     expect(chart instanceof ChartJS).toBe(true)
+  })
+
+  describe('forwarded ref', () => {
+    const chartWithRef = (chartRef: ForwardedRef<ChartJSOrUndefined<any>>, type: 'bar' | 'line' = 'bar') => (
+      <Chart
+        ref={chartRef}
+        data={data}
+        options={options}
+        type={type}
+      />
+    )
+    const chartsWithRefs = (firstRef: ForwardedRef<ChartJSOrUndefined<any>>, secondRef: ForwardedRef<ChartJSOrUndefined<any>>) => (
+      <>
+        <Chart
+          ref={firstRef}
+          id='first'
+          data={data}
+          options={options}
+          type='bar'
+        />
+        <Chart
+          ref={secondRef}
+          id='second'
+          data={data}
+          options={options}
+          type='bar'
+        />
+      </>
+    )
+
+    it('should pass the current chart to a new ref', () => {
+      const firstRef = createRef<ChartJS<any>>()
+      const nextRef = createRef<ChartJS<any>>()
+      const { rerender, unmount } = render(chartWithRef(firstRef))
+      const instance = firstRef.current
+
+      expect(instance).toBeInstanceOf(ChartJS)
+
+      rerender(chartWithRef(nextRef))
+
+      expect(firstRef.current).toBe(null)
+      expect(nextRef.current).toBe(instance)
+
+      unmount()
+
+      expect(nextRef.current).toBe(null)
+    })
+
+    it('should clear the ref when the parent removes it', () => {
+      const callbackRef = vi.fn<(instance: unknown) => void>()
+      const { rerender } = render(chartWithRef(callbackRef))
+
+      rerender(chartWithRef(null))
+
+      expect(callbackRef).toHaveBeenCalledTimes(2)
+      expect(callbackRef).toHaveBeenLastCalledWith(null)
+    })
+
+    it('should keep the ref when it moves to a chart rendered earlier', () => {
+      const sharedRef = createRef<ChartJS<any>>()
+      const { rerender } = render(chartsWithRefs(null, sharedRef))
+
+      rerender(chartsWithRefs(sharedRef, null))
+
+      expect(sharedRef.current?.canvas.id).toBe('first')
+    })
+
+    it('should keep both refs when two charts swap them', () => {
+      const firstRef = createRef<ChartJS<any>>()
+      const secondRef = createRef<ChartJS<any>>()
+      const { rerender } = render(chartsWithRefs(firstRef, secondRef))
+
+      rerender(chartsWithRefs(secondRef, firstRef))
+
+      expect(firstRef.current?.canvas.id).toBe('second')
+      expect(secondRef.current?.canvas.id).toBe('first')
+    })
+
+    it('should not call an inline callback ref again when the parent rerenders', () => {
+      const onRef = vi.fn<(instance: unknown) => void>()
+      const { rerender } = render(chartWithRef(instance => onRef(instance)))
+
+      rerender(chartWithRef(instance => onRef(instance)))
+
+      expect(onRef).toHaveBeenCalledTimes(1)
+    })
+
+    it('should pass a recreated chart to the ref that changed with the type', () => {
+      const firstRef = createRef<ChartJS<any>>()
+      const nextRef = createRef<ChartJS<any>>()
+      const { rerender } = render(chartWithRef(firstRef))
+
+      rerender(chartWithRef(nextRef, 'line'))
+
+      expect(firstRef.current).toBe(null)
+      expect(nextRef.current?.config).toHaveProperty('type', 'line')
+    })
+
+    it('should call a callback ref with null and the new chart when the type changes', () => {
+      const callbackRef = vi.fn<(instance: unknown) => void>()
+      const { rerender } = render(chartWithRef(callbackRef))
+
+      rerender(chartWithRef(callbackRef, 'line'))
+
+      expect(callbackRef.mock.calls).toEqual([
+        [expect.any(ChartJS)],
+        [null],
+        [expect.any(ChartJS)]
+      ])
+    })
   })
 
   it('should pass props onto chart', () => {
@@ -469,6 +584,39 @@ describe('Chart', () => {
 
     await vi.waitFor(() => expect(chart).toBeTruthy())
     expect(chart.config.type).toBe('radar')
+  })
+
+  it('should recreate the chart once when the type and the data change with redraw', () => {
+    const callbackRef = vi.fn<(instance: unknown) => void>()
+    const { rerender } = render(
+      <Chart
+        ref={callbackRef}
+        type='bar'
+        data={data}
+        options={options}
+        redraw
+      />
+    )
+
+    rerender(
+      <Chart
+        ref={callbackRef}
+        type='line'
+        data={{
+          datasets: [{
+            data: [3, 4]
+          }]
+        }}
+        options={options}
+        redraw
+      />
+    )
+
+    expect(callbackRef.mock.calls).toEqual([
+      [expect.any(ChartJS)],
+      [null],
+      [expect.any(ChartJS)]
+    ])
   })
 
   it('should destroy when unmounted', () => {

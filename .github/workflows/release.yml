@@ -36,7 +36,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Context check
         id: check
-        uses: trigensoftware/simple-release-action@d6c798a10c91ad1e1c2376b4867c2ddfd94d9978 # v3.0.0
+        uses: trigensoftware/simple-release-action@af97e566b134c3330b25088d017865bb2ea0a930 # v3.0.1
         with:
           workflow: check
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -53,7 +53,7 @@ jobs:
       - name: Checkout the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Create or update pull request
-        uses: trigensoftware/simple-release-action@d6c798a10c91ad1e1c2376b4867c2ddfd94d9978 # v3.0.0
+        uses: trigensoftware/simple-release-action@af97e566b134c3330b25088d017865bb2ea0a930 # v3.0.1
         with:
           workflow: pull-request
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -84,7 +84,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install
       - name: Release
-        uses: trigensoftware/simple-release-action@d6c798a10c91ad1e1c2376b4867c2ddfd94d9978 # v3.0.0
+        uses: trigensoftware/simple-release-action@af97e566b134c3330b25088d017865bb2ea0a930 # v3.0.1
         with:
           workflow: release
           github-token: ${{ secrets.GITHUB_TOKEN }}

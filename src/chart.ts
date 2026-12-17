@@ -116,8 +116,6 @@ function ChartComponent<
   }, [type])
 
   useEffect(() => {
-    activeRef.current = ref
-
     if (chartRef.current) {
       reforwardRef(ref, chartRef.current)
     }
@@ -127,7 +125,12 @@ function ChartComponent<
       reforwardRef(activeRef.current, null)
       activeRef.current = null
     }
-  }, [ref])
+    // An inline callback ref is a new function on every render: only its latest version is kept, without a call
+  }, [typeof ref === 'function' || ref])
+
+  useEffect(() => {
+    activeRef.current = ref
+  })
 
   useEffect(() => {
     renderChart()

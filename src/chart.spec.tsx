@@ -210,6 +210,43 @@ describe('Chart', () => {
     expect(secondRef.current?.canvas.id).toBe('first')
   })
 
+  it('should not call an inline callback ref again when the parent rerenders', () => {
+    const onRef = vi.fn<(instance: unknown) => void>()
+    const chartWithInlineRef = () => (
+      <Chart
+        ref={instance => onRef(instance)}
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+    const { rerender } = render(chartWithInlineRef())
+
+    rerender(chartWithInlineRef())
+
+    expect(onRef).toHaveBeenCalledTimes(1)
+  })
+
+  it('should clear the latest callback ref when unmounted', () => {
+    const firstRef = vi.fn<(instance: unknown) => void>()
+    const latestRef = vi.fn<(instance: unknown) => void>()
+    const chartWithRef = (callbackRef: (instance: unknown) => void) => (
+      <Chart
+        ref={callbackRef}
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+    const { rerender, unmount } = render(chartWithRef(firstRef))
+
+    rerender(chartWithRef(latestRef))
+    unmount()
+
+    expect(firstRef).toHaveBeenCalledTimes(1)
+    expect(latestRef.mock.calls).toEqual([[null]])
+  })
+
   it.each([true, false])('should use the latest forwarded ref for a pending chart (same render: %s)', async (sameRender) => {
     const firstRef = vi.fn<(instance: unknown) => void>()
     const nextRef = vi.fn<(instance: unknown) => void>()

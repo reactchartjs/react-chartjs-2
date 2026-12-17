@@ -9,13 +9,13 @@
     "name": "Chart",
     "path": "dist/index.js",
     "import": "{ Chart }",
-    "limit": "600 B"
+    "limit": "650 B"
   },
   {
     "name": "Line",
     "path": "dist/index.js",
     "import": "{ Line }",
-    "limit": "650 B"
+    "limit": "700 B"
   },
   {
     "name": "Event helper",

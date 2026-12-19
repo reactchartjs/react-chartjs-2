@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [6.0.2](https://github.com/reactchartjs/react-chartjs-2/compare/v6.0.1...v6.0.2) (2026-12-19)
+
+### Bug Fixes
+
+* pass xLabels and yLabels to the chart ([#1416](https://github.com/reactchartjs/react-chartjs-2/issues/1416)) ([0024a99](https://github.com/reactchartjs/react-chartjs-2/commit/0024a99c576e2e2b35e27ea11e97579de60c479d))
+
 ## [6.0.1](https://github.com/reactchartjs/react-chartjs-2/compare/v6.0.0...v6.0.1) (2026-12-17)
 
 ### Bug Fixes

@@ -259,6 +259,57 @@ describe('Chart', () => {
     expect(chart.id).toEqual(id)
   })
 
+  it('should pass labels of each axis onto chart', () => {
+    const axisData = {
+      xLabels: ['Mon', 'Tue'],
+      yLabels: ['low', 'high'],
+      datasets: []
+    }
+
+    render(
+      <Chart
+        ref={ref}
+        data={axisData}
+        options={options}
+        type='line'
+      />
+    )
+
+    expect(chart.config.data).toMatchObject(axisData)
+  })
+
+  it.each(['xLabels', 'yLabels'])('should update chart when only %s change', (key) => {
+    const axisData = {
+      xLabels: ['Mon', 'Tue'],
+      yLabels: ['low', 'high'],
+      datasets: []
+    }
+    const newData = {
+      ...axisData,
+      [key]: ['new', 'labels']
+    }
+    const { rerender } = render(
+      <Chart
+        ref={ref}
+        data={axisData}
+        options={options}
+        type='line'
+      />
+    )
+
+    rerender(
+      <Chart
+        ref={ref}
+        data={newData}
+        options={options}
+        type='line'
+      />
+    )
+
+    expect(chart.config.data).toMatchObject(newData)
+    expect(update).toHaveBeenCalledTimes(1)
+  })
+
   it('should properly update with entirely new data', () => {
     const newData = {
       labels: ['purple', 'pink'],

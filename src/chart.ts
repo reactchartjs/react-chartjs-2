@@ -70,9 +70,9 @@ function ChartComponent<
 
   useEffect(() => {
     if (!redraw && chartRef.current) {
-      setLabels(chartRef.current.config.data, data.labels)
+      setLabels(chartRef.current.config.data, data)
     }
-  }, [redraw, data.labels])
+  }, [redraw, data.labels, data.xLabels, data.yLabels])
 
   useEffect(() => {
     if (!redraw && chartRef.current && data.datasets) {
@@ -93,7 +93,7 @@ function ChartComponent<
     } else {
       chartRef.current.update(updateMode)
     }
-  }, [redraw, options, data.labels, data.datasets, updateMode])
+  }, [redraw, options, data.labels, data.xLabels, data.yLabels, data.datasets, updateMode])
 
   useEffect(() => {
     renderChart()

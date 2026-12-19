@@ -37,9 +37,11 @@ export function setLabels<
   TLabel = unknown
 >(
   currentData: ChartData<TType, TData, TLabel>,
-  nextLabels: TLabel[] | undefined
+  nextData: ChartData<TType, TData, TLabel>
 ) {
-  currentData.labels = nextLabels
+  currentData.labels = nextData.labels
+  currentData.xLabels = nextData.xLabels
+  currentData.yLabels = nextData.yLabels
 }
 
 export function setDatasets<
@@ -90,7 +92,7 @@ export function cloneData<
     datasets: []
   }
 
-  setLabels(nextData, data.labels)
+  setLabels(nextData, data)
   setDatasets(nextData, data.datasets, datasetIdKey)
 
   return nextData

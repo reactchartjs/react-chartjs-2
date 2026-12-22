@@ -23,12 +23,20 @@ export function setOptions<
   TType extends ChartType = ChartType,
   TData = DefaultDataPoint<TType>,
   TLabel = unknown
->(chart: Chart<TType, TData, TLabel>, nextOptions: ChartOptions<TType>) {
-  const options = chart.options
+>(
+  chart: Chart<TType, TData, TLabel>,
+  prevOptions: ChartOptions<TType> | undefined,
+  nextOptions: ChartOptions<TType> | undefined
+) {
+  const options = chart.options as Record<string, unknown>
 
-  if (options && nextOptions) {
-    Object.assign(options, nextOptions)
+  // Plugins such as chartjs-plugin-zoom keep state in the options of the chart, so only the keys from the props are reset
+  for (const key in prevOptions) {
+    // oxlint-disable-next-line typescript/no-dynamic-delete
+    delete options[key]
   }
+
+  Object.assign(options, nextOptions)
 }
 
 export function setLabels<

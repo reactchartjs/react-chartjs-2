@@ -45,6 +45,7 @@ function ChartComponent<
   } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const chartRef = useRef<ChartJS<TType, TData, TLabel> | null>(null)
+  const optionsRef = useRef(options)
   const renderChart = () => {
     chartRef.current = new ChartJS(canvasRef.current!, {
       type,
@@ -63,9 +64,11 @@ function ChartComponent<
   }
 
   useEffect(() => {
-    if (!redraw && chartRef.current && options) {
-      setOptions(chartRef.current, options)
+    if (!redraw && chartRef.current) {
+      setOptions(chartRef.current, optionsRef.current, options)
     }
+
+    optionsRef.current = options
   }, [redraw, options])
 
   useEffect(() => {

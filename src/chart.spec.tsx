@@ -535,6 +535,93 @@ describe('Chart', () => {
     expect(chart.id).toEqual(id)
   })
 
+  it('should reset an option removed from the options', () => {
+    const { rerender } = render(
+      <Chart
+        ref={ref}
+        data={data}
+        options={{
+          responsive: false,
+          indexAxis: 'y'
+        }}
+        type='bar'
+      />
+    )
+
+    expect(chart.options.indexAxis).toBe('y')
+
+    const { id } = chart
+
+    rerender(
+      <Chart
+        ref={ref}
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+
+    expect(chart.options.indexAxis).toBe('x')
+    expect(chart.id).toBe(id)
+  })
+
+  it('should reset the options when the options prop is removed', () => {
+    const { rerender } = render(
+      <Chart
+        ref={ref}
+        data={data}
+        options={{
+          plugins: {
+            title: {
+              display: true,
+              text: 'Title'
+            }
+          }
+        }}
+        type='bar'
+      />
+    )
+
+    expect(chart.options.plugins?.title?.display).toBe(true)
+
+    rerender(
+      <Chart
+        ref={ref}
+        data={data}
+        type='bar'
+      />
+    )
+
+    expect(chart.options.plugins?.title?.display).toBe(false)
+  })
+
+  it('should keep options set on the chart instance on options change', () => {
+    const { rerender } = render(
+      <Chart
+        ref={ref}
+        data={data}
+        options={{
+          responsive: false,
+          indexAxis: 'y'
+        }}
+        type='bar'
+      />
+    )
+
+    chart.options.scales!.x!.min = 1
+
+    rerender(
+      <Chart
+        ref={ref}
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+
+    expect(chart.options.scales!.x!.min).toBe(1)
+  })
+
   it('should pass new options on options change', () => {
     const newOptions = {
       responsive: true

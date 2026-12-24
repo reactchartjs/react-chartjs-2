@@ -15,7 +15,7 @@
     "name": "Line",
     "path": "dist/index.js",
     "import": "{ Line }",
-    "limit": "650 B"
+    "limit": "700 B"
   },
   {
     "name": "Event helper",

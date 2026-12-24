@@ -368,6 +368,36 @@ describe('Chart', () => {
     expect(originalChartDestroy).toHaveBeenCalled()
   })
 
+  it.each(['width', 'height'])('should recreate chart with the new %s', (key) => {
+    const { rerender } = render(
+      <Chart
+        ref={ref}
+        data={data}
+        options={options}
+        type='bar'
+      />
+    )
+    const originalChart = chart
+    const originalChartDestroy = destroy
+
+    rerender(
+      <Chart
+        ref={ref}
+        data={data}
+        options={options}
+        type='bar'
+        {...{
+          [key]: 400
+        }}
+      />
+    )
+
+    expect(originalChartDestroy).toHaveBeenCalled()
+    expect(chart).not.toBe(originalChart)
+    expect(chart[key]).toBe(400)
+    expect(chart.canvas).toHaveAttribute(key, '400')
+  })
+
   it('should properly maintain order with new data', () => {
     const oldData = {
       labels: ['red', 'blue'],

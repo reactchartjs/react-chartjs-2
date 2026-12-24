@@ -46,7 +46,13 @@ function ChartComponent<
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const chartRef = useRef<ChartJS<TType, TData, TLabel> | null>(null)
   const renderChart = () => {
-    chartRef.current = new ChartJS(canvasRef.current!, {
+    const canvas = canvasRef.current!
+
+    // Destroying a chart restores the size the canvas had when the chart was created.
+    // The canvas converts a string size to a number itself.
+    canvas.width = width as number
+    canvas.height = height as number
+    chartRef.current = new ChartJS(canvas, {
       type,
       data: cloneData(data, datasetIdKey),
       options: options && {
@@ -99,14 +105,15 @@ function ChartComponent<
     renderChart()
 
     return destroyChart
-  }, [type])
+    // A new size clears the canvas, so the chart is drawn again from it
+  }, [type, width, height])
 
   useEffect(() => {
     reforwardRef(ref, chartRef.current)
 
     return () => reforwardRef(ref, null)
     // An inline callback ref is a new function on every render, so one function after another is not a changed ref
-  }, [type, typeof ref === 'function' || ref])
+  }, [type, width, height, typeof ref === 'function' || ref])
 
   // createElement instead of JSX: strict ES module resolution, as in Node.js and webpack 5,
   // cannot find `react/jsx-runtime` in React 16 and 17, which have no `exports` field (#1319)
